@@ -1,0 +1,2047 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Follow 22 stations on Ukraine’s Southern Bug River, compare annual readings and examine prediction errors from 2016–2021."
+    />
+    <title>River Atlas · Southern Bug field records</title>
+    <style>
+      /*FONT*/
+      :root {
+        --ink: #152f32;
+        --muted: #50666a;
+        --deep: #103c3c;
+        --line: #d6e0dc;
+        --accent: #006e64;
+        --warm: #ae4b19;
+        --paper: #f7f8f4;
+        --mint: #c4f4cb;
+        color: var(--ink);
+        background: var(--paper);
+        font:
+          15px/1.5 Manrope,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body,
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      button,
+      input,
+      select,
+      option,
+      summary,
+      svg,
+      text,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      button,
+      select,
+      summary {
+        cursor: pointer;
+      }
+      button,
+      select {
+        background: white;
+        border: 1px solid #bdceca;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 650;
+        padding: 10px 13px;
+      }
+      button:hover,
+      select:hover {
+        border-color: #318b7c;
+        background: #eaf6ed;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      :focus-visible {
+        outline: 3px solid #d87525;
+        outline-offset: 2px;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 3px;
+      }
+      svg {
+        display: block;
+      }
+      aside {
+        background: #0e3738;
+        color: white;
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 278px;
+        display: flex;
+        flex-direction: column;
+      }
+      .brand,
+      .line,
+      nav,
+      .filters,
+      .tools,
+      .legend {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .line {
+        justify-content: space-between;
+      }
+      .brand {
+        font-weight: 800;
+        letter-spacing: -1px;
+        font-size: 23px;
+        padding: 21px 23px;
+        gap: 11px;
+      }
+      #stamp {
+        padding: 20px 22px 16px;
+        border-block: 1px solid #ffffff26;
+      }
+      #stamp h2 {
+        margin-bottom: 4px;
+      }
+      #stamp p,
+      .railLabel {
+        color: #b2d2cc;
+        font-size: 13px;
+      }
+      .railLabel {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 21px 6px;
+      }
+      #rail {
+        overflow: auto;
+        scrollbar-color: #508079 transparent;
+        scrollbar-width: thin;
+        flex: 1;
+        padding: 6px 10px;
+      }
+      #rail button {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        text-align: left;
+        color: #cde4df;
+        background: none;
+        border: 0;
+        padding: 0 11px 0 0;
+        gap: 10px;
+        min-height: 43px;
+        font-size: 13px;
+      }
+      #rail button:hover {
+        background: #215251;
+      }
+      #rail button[aria-pressed="true"] {
+        background: var(--mint);
+        color: #103738;
+        font-weight: 800;
+      }
+      #rail button:focus-visible {
+        outline-offset: -3px;
+      }
+      #rail span {
+        margin-left: auto;
+        font-size: 12px;
+      }
+      #rail svg {
+        flex: none;
+      }
+      #rail button[aria-pressed="true"] svg {
+        color: #115a4f;
+      }
+      #rail .node {
+        display: grid;
+        place-items: center;
+        width: 42px;
+      }
+      .asidefoot {
+        padding: 14px 22px;
+        font-size: 12px;
+        color: #bad3ce;
+        border-top: 1px solid #ffffff26;
+      }
+      main {
+        margin-left: 278px;
+      }
+      nav {
+        gap: 25px;
+        border-bottom: 1px solid var(--line);
+        padding: 0 4%;
+        background: white;
+      }
+      nav button {
+        background: none;
+        border: 0;
+        color: var(--muted);
+        border-radius: 0;
+        padding: 23px 0 20px;
+        border-bottom: 3px solid transparent;
+      }
+      nav button[aria-pressed="true"] {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      nav button:hover {
+        background: none;
+      }
+      #openImport {
+        margin-left: auto;
+        border: 1px solid #bad0cb;
+        border-radius: 8px;
+        padding: 8px 13px;
+        color: var(--deep);
+      }
+      article {
+        max-width: 1380px;
+        margin: auto;
+        padding: 32px 4%;
+      }
+      h1 {
+        font-size: clamp(33px, 3.7vw, 54px);
+        font-weight: 750;
+        letter-spacing: -0.05em;
+        line-height: 1.13;
+        margin: 7px 0;
+      }
+      h2 {
+        font-size: 20px;
+        font-weight: 750;
+        letter-spacing: -0.035em;
+      }
+      p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      small,
+      .eyebrow,
+      label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        font-weight: 800;
+        color: var(--muted);
+      }
+      .eyebrow {
+        color: var(--accent);
+      }
+      .mobile,
+      .mobileStation {
+        display: none;
+      }
+      .filters {
+        margin: 24px 0 18px;
+        gap: 12px;
+        align-items: end;
+      }
+      label {
+        display: grid;
+        gap: 6px;
+        flex: 1;
+      }
+      select {
+        font-size: 14px;
+        text-transform: none;
+        letter-spacing: 0;
+        color: var(--ink);
+        min-width: 0;
+        width: 100%;
+        height: 44px;
+      }
+      .grow {
+        flex: 2;
+      }
+      .panel {
+        border: 1px solid var(--line);
+        background: white;
+        border-radius: 14px;
+        min-width: 0;
+        padding: 22px 24px;
+        margin-bottom: 18px;
+      }
+      #summary {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px 36px;
+        border-block: 1px solid var(--line);
+        padding: 14px 0;
+        margin: 18px 0;
+      }
+      .value {
+        font-size: clamp(21px, 2.1vw, 29px);
+        font-weight: 720;
+        letter-spacing: -0.04em;
+      }
+      #summary > div {
+        flex: 1;
+        min-width: 90px;
+      }
+      #summary > div:first-child .value {
+        color: var(--accent);
+      }
+      .legend {
+        color: var(--muted);
+        font-size: 13px;
+        gap: 16px;
+        font-weight: 650;
+      }
+      .legend span:before {
+        content: "";
+        display: inline-block;
+        width: 19px;
+        vertical-align: middle;
+        border-top: 3px solid var(--accent);
+        margin-right: 7px;
+      }
+      .legend span + span:before {
+        border-color: var(--warm);
+        border-top-style: dashed;
+      }
+      #chart svg {
+        width: 100%;
+        font:
+          12px Manrope,
+          sans-serif;
+        color: var(--muted);
+        overflow: visible;
+        touch-action: pan-y;
+      }
+      #chart {
+        margin: 12px 0 0;
+      }
+      #readout {
+        display: flex;
+        gap: 8px 18px;
+        flex-wrap: wrap;
+        align-items: center;
+        font-size: 14px;
+        min-height: 46px;
+        background: #eef6f1;
+        padding: 10px 14px;
+        border-radius: 8px;
+      }
+      #readout b {
+        color: var(--accent);
+      }
+      #readout strong {
+        font-size: 16px;
+      }
+      #cursor {
+        width: 100%;
+        accent-color: var(--accent);
+        margin: 10px 0 0;
+        cursor: pointer;
+      }
+      #annotation,
+      .hint {
+        margin-top: 12px;
+      }
+      summary {
+        font-size: 14px;
+        font-weight: 720;
+      }
+      details {
+        padding: 13px 0;
+        border-top: 1px solid var(--line);
+        margin-top: 12px;
+      }
+      details p,
+      dialog p {
+        margin: 10px 0;
+      }
+      .scroll {
+        overflow: auto;
+        max-height: 440px;
+        margin: 12px 0;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+        text-align: right;
+        white-space: nowrap;
+      }
+      th,
+      td {
+        padding: 11px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        position: sticky;
+        top: 0;
+        background: #edf3f0;
+        font-size: 13px;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      .best {
+        font-weight: 800;
+        color: #06483d;
+        background: #dff4e5;
+      }
+      .best:before {
+        content: "✓ ";
+        font-weight: 800;
+      }
+      #calendar {
+        display: grid;
+        grid-template-columns: 52px repeat(12, 1fr);
+        gap: 4px;
+        align-items: center;
+        margin-top: 18px;
+        text-align: center;
+        font-size: 12px;
+      }
+      #calendar b {
+        font-size: 12px;
+        text-align: left;
+      }
+      #calendar span {
+        border-radius: 4px;
+        line-height: 26px;
+        background: #f1f4f3;
+        color: #536865;
+      }
+      #calendar .m1 {
+        background: #ceeade;
+        color: #1b504d;
+      }
+      #calendar .m2 {
+        background: #78c2ae;
+        color: #0d3835;
+      }
+      #calendar .m3 {
+        background: #146d62;
+        color: white;
+      }
+      .action {
+        background: var(--deep);
+        color: white;
+        border-color: var(--deep);
+      }
+      .action:hover {
+        background: #145653;
+      }
+      #message {
+        color: #963c17;
+        font-weight: 700;
+      }
+      dialog {
+        color: var(--ink);
+        border: none;
+        border-radius: 16px;
+        width: min(94%, 540px);
+        padding: 26px;
+      }
+      dialog::backdrop {
+        background: #092a32a8;
+      }
+      #finding {
+        background: #e6f4ec;
+        color: #124e40;
+        padding: 16px;
+        border-radius: 9px;
+        margin: 16px 0;
+      }
+      #evaluation p {
+        max-width: 78ch;
+        margin: 10px 0;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 22px;
+        padding: 18px 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      #context {
+        max-width: 70ch;
+      }
+      #status {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      @media (max-width: 1100px) {
+        aside {
+          width: 230px;
+        }
+        main {
+          margin-left: 230px;
+        }
+        #rail button {
+          font-size: 12px;
+          gap: 3px;
+        }
+        .filters {
+          display: grid;
+          grid-template-columns: 1.6fr 1fr 1fr;
+        }
+        .filters label:last-child {
+          grid-column: 1/-1;
+        }
+        .panel {
+          padding: 18px;
+        }
+      }
+      @media (max-width: 850px) {
+        aside {
+          display: none;
+        }
+        main {
+          margin: 0;
+        }
+        .mobile {
+          display: flex;
+          background: var(--deep);
+          color: white;
+          padding: 13px 4%;
+          font-size: 20px;
+        }
+        .mobileStation {
+          display: grid;
+          margin-bottom: 18px;
+        }
+        article {
+          padding-top: 21px;
+        }
+        nav {
+          gap: 18px;
+        }
+        nav button {
+          padding: 16px 0 13px;
+        }
+      }
+      @media (max-width: 580px) {
+        nav {
+          gap: 12px;
+        }
+        nav button,
+        #openImport {
+          font-size: 12px;
+        }
+        #openImport {
+          padding: 7px;
+        }
+        article {
+          padding-inline: 4%;
+        }
+        .filters {
+          grid-template-columns: 1fr 1fr;
+        }
+        .filters label:first-child,
+        .filters label:last-child {
+          grid-column: 1/-1;
+        }
+        .panel {
+          padding: 14px;
+        }
+        #summary {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+        #calendar {
+          grid-template-columns: 32px repeat(12, 1fr);
+          gap: 2px;
+          font-size: 10px;
+        }
+        #calendar b {
+          font-size: 10px;
+        }
+        h2 {
+          font-size: 18px;
+        }
+        #readout {
+          display: grid;
+          gap: 3px;
+        }
+        #chart svg {
+          font-size: 10px;
+        }
+        .tools {
+          gap: 8px;
+        }
+        .value {
+          overflow-wrap: anywhere;
+        }
+      }
+      @media print {
+        aside,
+        nav,
+        button,
+        dialog,
+        #cursor,
+        .mobileStation {
+          display: none !important;
+        }
+        main {
+          margin: 0;
+        }
+        .panel {
+          break-inside: avoid;
+        }
+        .scroll {
+          max-height: none;
+          overflow: visible;
+        }
+        article {
+          padding: 0;
+        }
+      }
+
+      #matchRow {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 16px;
+        font-size: 14px;
+        letter-spacing: 0;
+        text-transform: none;
+        font-weight: 600;
+      }
+      #match {
+        accent-color: var(--accent);
+        height: 18px;
+        width: 18px;
+      }
+      #cursor {
+        margin-left: 56px;
+        width: calc(100% - 74px);
+        height: 14px;
+      }
+      #focus {
+        width: auto;
+      }
+      .panel .line label {
+        flex: none;
+      }
+      #rail {
+        position: relative;
+      }
+      #rail button {
+        height: 43px;
+      }
+      #rail button svg {
+        align-self: center;
+      }
+      @media (max-width: 580px) {
+        .mobile {
+          font-size: 18px;
+          padding: 9px 4%;
+        }
+        #loc {
+          display: none;
+        }
+        .mobileStation {
+          margin-bottom: 10px;
+        }
+        #place {
+          font-size: 27px;
+          margin: 0;
+        }
+        #context {
+          font-size: 12px;
+        }
+        #download {
+          font-size: 12px;
+          padding: 7px;
+        }
+        #trends > .line:first-of-type {
+          gap: 8px;
+        }
+        #trends .filters {
+          margin: 14px 0;
+          gap: 9px;
+          grid-template-columns: 1fr 1fr;
+        }
+        #trends .filters label {
+          grid-column: auto;
+          min-width: 0;
+          font-size: 10px;
+          gap: 3px;
+        }
+        #trends .filters label:last-child {
+          grid-area: 1/2;
+        }
+        select {
+          padding: 6px 4px;
+          font-size: 13px;
+          height: 39px;
+        }
+        #summary {
+          margin: 10px 0;
+          padding: 9px 0;
+          gap: 12px;
+          display: flex;
+        }
+        #summary > div {
+          min-width: 0;
+          flex: auto;
+        }
+        #summary small {
+          font-size: 9px;
+          letter-spacing: 0;
+        }
+        #summary .value {
+          font-size: 15px;
+        }
+        #summary > div:nth-child(3) {
+          display: none;
+        }
+        #summary > div:last-child {
+          display: none;
+        }
+        .legend {
+          font-size: 12px;
+          gap: 8px;
+        }
+        #chart {
+          margin: 0;
+        }
+        #readout {
+          font-size: 13px;
+        }
+        article {
+          padding-top: 12px;
+        }
+      }
+      @media (max-width: 370px) {
+        nav {
+          gap: 8px;
+        }
+        nav button,
+        #openImport {
+          font-size: 11px;
+        }
+      }
+      #study {
+        border-color: #9acabc;
+        background: #e8f5ea;
+        color: #105443;
+      }
+      #study:hover {
+        background: #d4ebdb;
+      }
+      #paired {
+        border-top: 3px solid #187565;
+        scroll-margin-top: 12px;
+      }
+      #paired h2 {
+        margin: 6px 0;
+      }
+      #paired h3 {
+        margin: 0;
+        font-size: 16px;
+      }
+      #paired label {
+        flex: 0 1 auto;
+      }
+      .pairStats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin: 20px 0;
+        border-block: 1px solid var(--line);
+        padding: 16px 0;
+      }
+      #gapChart svg {
+        width: 100%;
+        cursor: crosshair;
+        font-size: 12px;
+        overflow: visible;
+      }
+      #gapDetail {
+        padding: 16px;
+        background: #eef6f1;
+        border-radius: 8px;
+        margin: 16px 0;
+        overflow-wrap: anywhere;
+      }
+      #gapDetail h3 {
+        margin-bottom: 6px;
+      }
+      #gapDetail p {
+        color: #243f40;
+      }
+      #gapDetail p + p {
+        margin-top: 6px;
+      }
+      #pager {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 13px;
+      }
+      #pairHint,
+      #sensitivity {
+        max-width: 86ch;
+      }
+      @media (max-width: 580px) {
+        .pairStats {
+          grid-template-columns: 1fr;
+        }
+        .pairStats > div {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+        }
+        .pairStats .value {
+          font-size: 18px;
+        }
+        #gapChart svg {
+          font-size: 10px;
+        }
+        #study,
+        #download {
+          font-size: 12px;
+          padding: 7px;
+        }
+        #trends .tools {
+          gap: 8px;
+        }
+      }
+      @media print {
+        #study,
+        #swap,
+        #commonOnly,
+        #extreme,
+        #pager {
+          display: none;
+        }
+      }
+      #paired .value,
+      #summary .value {
+        overflow-wrap: anywhere;
+      }
+      #gapChart {
+        overflow: auto;
+      }
+      #gapChart svg {
+        min-width: 520px;
+      }
+      #pairStats > div {
+        min-width: 0;
+      }
+      #pairStats .value {
+        font-size: clamp(18px, 2vw, 28px);
+      }
+      @media (max-width: 580px) {
+        #summary > div:nth-child(3),
+        #summary > div:last-child {
+          display: block;
+        }
+        #summary {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 4px 10px;
+        }
+        #gapChart svg {
+          min-width: 680px;
+        }
+        #gapChart {
+          border-block: 1px solid var(--line);
+          margin: 12px 0;
+        }
+        #pairHint {
+          margin-top: 10px;
+        }
+      }
+      #gapChart:focus-visible {
+        outline-offset: 1px;
+      }
+      #pairHint {
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <aside>
+      <div class="brand">
+        <svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true">
+          <path
+            d="M1 28C2 10 34 23 34 3M1 20C5 7 23 17 24 2M10 30C16 17 31 29 35 15"
+            stroke="#baf6c6"
+            fill="none"
+            stroke-width="3.3"
+          /></svg
+        >River Atlas
+      </div>
+      <div id="stamp">
+        <h2 id="river">Southern Bug</h2>
+        <p id="scope"></p>
+      </div>
+      <div class="railLabel"><span id="direction">Upstream ↓</span><span id="distance">River km</span></div>
+      <div id="rail" aria-label="Stations"></div>
+      <div class="asidefoot" id="railNote">River order · Spacing is schematic</div>
+    </aside>
+    <main>
+      <div class="mobile brand">River Atlas</div>
+      <nav aria-label="Views">
+        <button id="explore" aria-pressed="true">Stations</button
+        ><button id="compare" aria-pressed="false">Model tests</button
+        ><button id="about" aria-pressed="false">Methods</button><button id="openImport">Import CSV</button>
+      </nav>
+      <article>
+        <dialog id="imports" aria-labelledby="importTitle">
+          <div class="line">
+            <h2 id="importTitle">Explore a local CSV</h2>
+            <button id="close">Close</button>
+          </div>
+          <p>
+            Files stay on this device. Reloading clears your data. Model tests use the reference dataset only.
+          </p>
+          <p>
+            Include <b>id</b>, <b>date</b> and one or more of O2, NO3, NO2, SO4, PO4 and CL. Use a positive
+            integer station ID and a single row per station per date. Leave missing values blank.
+          </p>
+          <p>Comma or semicolon · YYYY-MM-DD or DD.MM.YYYY · 1900–2099 · 2 MB · 10,000 rows · 250 stations</p>
+          <div class="tools">
+            <button id="template">Download example</button><button id="pick" class="action">Choose CSV</button
+            ><input type="file" accept=".csv,text/csv" hidden id="file" />
+          </div>
+          <p role="alert" id="message"></p>
+        </dialog>
+        <div class="line">
+          <p id="status" role="status"></p>
+          <button hidden id="restore">Restore river data</button>
+        </div>
+        <section id="trends">
+          <label class="mobileStation">Station<select id="site"></select></label>
+          <div class="line">
+            <div>
+              <div class="eyebrow" id="loc"></div>
+              <h1 id="place"></h1>
+              <p id="context"></p>
+            </div>
+            <div class="tools">
+              <button id="study">Try a station comparison →</button><button id="download"></button>
+            </div>
+          </div>
+          <div class="filters">
+            <label class="grow">Indicator<select id="metric"></select></label
+            ><label>From<select id="from"></select></label><label>Through<select id="to"></select></label
+            ><label class="grow">Compare with<select id="overlay"></select></label>
+          </div>
+          <label id="matchRow" hidden
+            ><input type="checkbox" id="match" />Only months sampled at both stations</label
+          >
+          <section class="panel">
+            <div class="line">
+              <h2 id="title"></h2>
+              <div class="legend" id="legend"></div>
+            </div>
+            <div id="summary"></div>
+            <div id="chart"></div>
+            <div id="readout" aria-live="polite"></div>
+            <input type="range" id="cursor" aria-label="Inspect year" min="0" value="0" />
+            <p id="annotation"></p>
+            <details>
+              <summary>Annual values and sample counts</summary>
+              <div class="scroll" id="annual"></div>
+            </details>
+          </section>
+          <section class="panel" hidden id="paired" aria-labelledby="pairTitle">
+            <div class="line">
+              <div>
+                <div class="eyebrow">Shared months · Equal weight</div>
+                <h2 id="pairTitle">How do the readings differ?</h2>
+              </div>
+              <button id="swap">Swap stations ⇄</button>
+            </div>
+            <p id="pairHint"></p>
+            <div id="pairContent">
+              <div class="pairStats" id="pairStats"></div>
+              <div class="line">
+                <h3 id="gapTitle">Monthly differences</h3>
+                <label>Inspect month<select id="inspect"></select></label>
+              </div>
+              <div id="gapChart" tabindex="0" role="region" aria-label="Scrollable monthly differences"></div>
+              <p class="hint" id="gapCaption"></p>
+              <div id="gapDetail" aria-live="polite"></div>
+              <div class="line">
+                <button id="extreme">Inspect largest gap</button
+                ><button id="commonOnly">Show only shared months above</button>
+              </div>
+              <p class="hint" id="sensitivity"></p>
+              <details>
+                <summary>Compare all shared months</summary>
+                <div class="scroll" id="pairTable"></div>
+              </details>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="line">
+              <h2>When were samples taken?</h2>
+              <label
+                >Year
+                <select id="focus"></select
+              ></label>
+            </div>
+            <p id="calendarNote" class="hint"></p>
+            <div id="calendar"></div>
+            <details id="records">
+              <summary>Inspect individual readings</summary>
+              <p id="recordNote"></p>
+              <div id="rows" class="scroll"></div>
+              <div id="pager" hidden>
+                <button id="prevPage">Previous</button><span id="pageCount"></span
+                ><button id="nextPage">Next</button>
+              </div>
+            </details>
+          </section>
+        </section>
+        <section id="evaluation" hidden>
+          <div class="eyebrow">2016–2021 · Historical evaluation</div>
+          <h1>Which method did better?</h1>
+          <p>
+            Each year uses only earlier records for training. Compare errors within one indicator. Smaller
+            numbers mean the predictions were closer to the readings.
+          </p>
+          <div class="filters">
+            <label
+              >Test period<select id="period">
+                <option value="">All test years</option>
+              </select></label
+            >
+            <label
+              >Give equal weight to<select id="weight">
+                <option value="reading">Each reading</option>
+                <option value="station">Each station</option>
+              </select></label
+            >
+            <button id="export">Save predictions ↓</button>
+          </div>
+          <div class="panel">
+            <h2>Mean absolute error</h2>
+            <p id="finding"></p>
+            <div class="scroll" id="results"></div>
+            <p id="weightNote"></p>
+          </div>
+          <div class="panel">
+            <h2>How to read the results</h2>
+            <p>
+              The station method uses the median of earlier measurements at the same station. The seasonal
+              method uses the median for the same station and month, falling back to the station median. The
+              forest uses station ID, year and month.
+            </p>
+            <p>
+              A check mark identifies the smallest error in each row. The comparison excludes missing readings
+              and stations with no earlier observations for that indicator. Results describe the sampled dates
+              only.
+            </p>
+          </div>
+        </section>
+        <section id="methods" hidden>
+          <div class="eyebrow">Source &amp; interpretation</div>
+          <h1>Reading the river</h1>
+          <section class="panel">
+            <h2>One river, 22 stations</h2>
+            <p>
+              Ukraine’s Southern Bug monitoring records include 2,861 samples from 2000 to 2021. Stations are
+              ordered by the river kilometres in the station file. The line shows their order. It does not
+              represent geographic coordinates or distances to scale.
+            </p>
+            <p class="hint">
+              Each year’s point is the arithmetic mean of available readings. The calendar counts the months
+              sampled. A winter-only average can differ from a full year even when conditions haven’t changed.
+              Only 22 samples were collected across all stations in the partial 2021 record.
+            </p>
+          </section>
+          <section class="panel">
+            <div class="eyebrow">Field note 01 · Sampling bias</div>
+            <h2>How much does timing change an average?</h2>
+            <p>
+              At Vinnytsia, the mean dissolved oxygen reading is 8.9123 across the full record. Compare it
+              with station 13, near the Sabariv outlet. Restricting both records to the 147 months they have
+              in common changes Vinnytsia’s mean to 8.6088. The readings did not change. The dates included in
+              the calculation did.
+            </p>
+            <button class="action" id="example" style="margin-top: 14px">Explore those 147 months →</button>
+          </section>
+          <section class="panel">
+            <h2>What was measured?</h2>
+            <div id="dictionary"></div>
+            <p>
+              The file does not confirm units. The dashboard shows source values without converting them or
+              applying thresholds. Unusually high values remain visible. Check the underlying record before
+              interpreting them.
+            </p>
+          </section>
+          <section class="panel">
+            <h2>Source &amp; credits</h2>
+            <p>
+              Vitalii Mokin,
+              <a href="https://www.kaggle.com/datasets/vbmokin/wq-southern-bug-river-01052021"
+                >River Water Quality EDA and Forecasting</a
+              >. The original files credit the State Water Resources Agency of Ukraine and data.gov.ua. The
+              reference CSV files are embedded unchanged under
+              <a href="https://creativecommons.org/licenses/by-nd/4.0/">CC BY-ND 4.0</a>.
+            </p>
+            <p class="hint">
+              The optional CSV importer runs locally in this page. Your data replaces the reference view until
+              you restore it or reload. No cloud storage or training is used.
+            </p>
+          </section>
+        </section>
+        <footer>
+          River Atlas · Thamaraiselvan &nbsp; / &nbsp; Reference data by Vitalii Mokin ·
+          <a href="https://creativecommons.org/licenses/by-nd/4.0/">CC BY-ND 4.0</a>
+          <p>Educational analysis only. These readings cannot establish drinking-water safety.</p>
+        </footer>
+      </article>
+    </main>
+    <script>
+      const estimates = /*ESTIMATES*/;
+      const $ = (id) => document.getElementById(id);
+      const codes = ["O2", "NO3", "NO2", "SO4", "PO4", "CL"];
+      const names = ["Dissolved oxygen", "Nitrate", "Nitrite", "Sulfate", "Phosphate", "Chloride"];
+      const year = (d) => +d.slice(0, 4),
+        avg = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
+      const fmt = (n) =>
+        n == null
+          ? "—"
+          : n !== 0 && (Math.abs(n) < 0.0001 || Math.abs(n) > 9999999)
+            ? n.toExponential(3)
+            : Number(n.toFixed(4)).toLocaleString("en-US", { maximumFractionDigits: 4 });
+      const distinct = (a) => [...new Set(a)].sort((a, b) => a - b);
+      const options = (id, arr) => arr.forEach((x) => $(id).add(new Option(x, x)));
+      const columns = (head, rows) =>
+        "<table><thead><tr>" +
+        head.map((x) => '<th scope="col">' + x + "</th>").join("") +
+        "</tr></thead><tbody>" +
+        rows.map((r) => "<tr>" + r.map((v) => "<td>" + v + "</td>").join("") + "</tr>").join("") +
+        "</tbody></table>";
+      function parseSamples(text) {
+        const lines = text
+          .replace(/^\uFEFF/, "")
+          .trim()
+          .split(/\r?\n/);
+        if (lines.length < 2 || lines.length > 10001)
+          throw Error("Include a header and 1–10,000 sample rows.");
+        const sep = lines[0].includes(";") ? ";" : ",";
+        const cells = (line, row = 1) => {
+          const fields = [];
+          let quoted = false,
+            closed = false,
+            value = "";
+          for (let i = 0; i < line.length; i++) {
+            const c = line[i];
+            if (quoted) {
+              if (c !== '"') value += c;
+              else if (line[i + 1] === '"') {
+                value += '"';
+                i++;
+              } else {
+                quoted = false;
+                closed = true;
+              }
+            } else if (c === sep) {
+              fields.push(value.trim());
+              value = "";
+              closed = false;
+            } else if (c === '"' && !value.trim() && !closed) quoted = true;
+            else if (c === '"' || (closed && c.trim()))
+              throw Error("Row " + row + " — invalid quotation marks.");
+            else value += c;
+          }
+          if (quoted) throw Error("Row " + row + " — unclosed quote or multiline field.");
+          return [...fields, value.trim()];
+        };
+        const header = cells(lines[0]).map((v) => v.toUpperCase());
+        const idx = ["ID", "DATE", ...codes].map((c) => header.indexOf(c));
+        if (
+          new Set(header).size !== header.length ||
+          idx.slice(0, 2).includes(-1) ||
+          idx.slice(2).every((i) => i < 0)
+        )
+          throw Error("Use unique column names including id, date and at least one indicator.");
+        const seen = new Set(),
+          sites = new Set();
+        const data = lines.slice(1).map((line, n) => {
+          const fail = (msg) => {
+            throw Error("Row " + (n + 2) + " — " + msg);
+          };
+          const fields = cells(line, n + 2);
+          if (fields.length !== header.length) fail("Check the number of columns.");
+          const [id, date, ...values] = idx.map((i) => (i < 0 ? "" : fields[i]));
+          if (!/^[1-9]\d{0,8}$/.test(id)) fail("Use a positive numeric station ID, up to nine digits.");
+          sites.add(id);
+          if (sites.size > 250) fail("Choose a file with at most 250 stations.");
+          const d = date.replace(/^(\d\d)\.(\d\d)\.(\d{4})$/, "$3-$2-$1");
+          if (
+            !/^(19|20)\d\d-\d\d-\d\d$/.test(d) ||
+            !Number.isFinite(Date.parse(d)) ||
+            new Date(d).toISOString().slice(0, 10) !== d
+          )
+            fail("Use a real date from 1900–2099.");
+          if (seen.has(id + d)) fail("Duplicate station and date.");
+          seen.add(id + d);
+          return [
+            +id,
+            d,
+            ...values.map((v, i) => {
+              if (!v) return null;
+              if (
+                !/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(v) ||
+                !Number.isFinite(+v) ||
+                +v > 1e12 ||
+                (+v === 0 && /[1-9]/.test(v.split(/e/i)[0]))
+              )
+                fail("Check " + codes[i] + ". Use nonnegative numbers up to 10¹² or leave blank.");
+              return +v;
+            }),
+          ];
+        });
+        if (!data.some((r) => r.slice(2).some((v) => v != null))) throw Error("No indicator readings found.");
+        return data.sort((a, b) => a[1].localeCompare(b[1]) || a[0] - b[0]);
+      }
+      const source64 = "/*SAMPLES*/";
+      const sourceRows = parseSamples(atob(source64));
+      let samples = sourceRows,
+        custom = false;
+      $("restore").onclick = () => activate(sourceRows);
+      $("template").onclick = () =>
+        csv("river-atlas-template", [
+          ["id", "date", ...codes],
+          [1, "2023-01-01", 9, 2, 0.1, 40, 0.2, 20],
+          [1, "2024-01-01", 8, 3, 0.2, 39, 0.3, 21],
+        ]);
+      $("pick").onclick = () => $("file").click();
+      $("file").onchange = async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          if (file.size > 2000000) throw Error("Choose a CSV smaller than 2 MB.");
+          const text = await file.text();
+          if (!$("imports").open) return;
+          activate(parseSamples(text));
+          $("imports").close();
+        } catch (err) {
+          $("message").textContent = "Import failed. " + err.message;
+        } finally {
+          e.target.value = "";
+        }
+      };
+
+      const observed = new Map(sourceRows.map((r) => [r[1] + "-" + r[0], r]));
+      const forecast = new Map(estimates.map(([d, s, c, f]) => [[d, s, c].join(), f]));
+      function csv(name, rows) {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob([rows.map((x) => x.join(",")).join("\r\n")], { type: "text/csv" }),
+        );
+        a.download = name + ".csv";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      }
+      function plot(points) {
+        const width = Math.max(220, $("chart").clientWidth),
+          height = 260,
+          left = 56,
+          right = width - 18;
+        const maximum = Math.max(...points.flatMap((r) => r.slice(1, 3)).filter((x) => x != null), 0) || 1;
+        const unit = 10 ** Math.floor(Math.log10(Math.max(1e-250, maximum) / 4));
+        const peak = Math.ceil((maximum / 4 / unit) * 2) * unit * 2;
+        const x = (i) =>
+          points.length === 1 ? (left + right) / 2 : left + (i * (right - left)) / (points.length - 1);
+        const y = (v) => 222 - (v / peak) * 203;
+        let html =
+          '<svg role="img" aria-label="Annual means, with the same values in the table below" viewBox="0 0 ' +
+          width +
+          " " +
+          height +
+          '" font-size="11" fill="#506b77">';
+        for (let j = 0; j <= 4; j++) {
+          const v = (peak * j) / 4;
+          html +=
+            '<path stroke="#dfebed" d="M' +
+            left +
+            " " +
+            y(v) +
+            "H" +
+            right +
+            '"/><text x="' +
+            (left - 7) +
+            '" y="' +
+            (y(v) + 4) +
+            '" text-anchor="end">' +
+            fmt(+v.toPrecision(3)) +
+            "</text>";
+        }
+        const step = Math.max(1, Math.ceil(((points.length - 1) * 45) / (right - left)));
+        points.forEach(([yr], i) => {
+          if (i === points.length - 1 || (i % step === 0 && points.length - 1 - i >= step))
+            html += '<text x="' + x(i) + '" y="245" text-anchor="middle">' + yr + "</text>";
+        });
+        for (const k of [1, 2]) {
+          const color = k === 1 ? "#04786d" : "#b25318";
+          let path = "",
+            dots = "",
+            move = true;
+          points.forEach((r, i) => {
+            if (r[k] == null) {
+              move = true;
+              return;
+            }
+            path += (move ? "M" : "L") + x(i) + " " + y(r[k]);
+            move = false;
+            dots +=
+              '<circle cx="' +
+              x(i) +
+              '" cy="' +
+              y(r[k]) +
+              '" r="3.7" fill="' +
+              color +
+              '" stroke="white"><title>' +
+              r[0] +
+              " · " +
+              (k === 1 ? primary : secondary) +
+              " " +
+              fmt(r[k]) +
+              "</title></circle>";
+          });
+          html +=
+            '<path d="' +
+            path +
+            '" stroke="' +
+            color +
+            '" stroke-width="2.5" fill="none" ' +
+            (k === 2 ? 'stroke-dasharray="5 4"' : "") +
+            "/>" +
+            dots;
+        }
+
+        $("chart").innerHTML =
+          html +
+          '<line id="guide" stroke="#627e78" stroke-dasharray="3 4" y1="12" y2="223"/><g id="markers"></g></svg>';
+        const svg = $("chart").firstElementChild;
+        function inspect() {
+          const i = +$("cursor").value,
+            r = points[i];
+          $("guide").setAttribute("x1", x(i));
+          $("guide").setAttribute("x2", x(i));
+          $("markers").innerHTML = [1, 2]
+            .filter((k) => r[k] != null)
+            .map(
+              (k) =>
+                '<circle cx="' +
+                x(i) +
+                '" cy="' +
+                y(r[k]) +
+                '" r="6" stroke="white" stroke-width="2" fill="' +
+                (k === 1 ? "#006e64" : "#ae4b19") +
+                '"/>',
+            )
+            .join("");
+          $("readout").innerHTML =
+            "<strong>" +
+            r[0] +
+            "</strong><span>" +
+            primary +
+            " <b>" +
+            fmt(r[1]) +
+            "</b> · " +
+            r[3] +
+            " readings</span>" +
+            (secondary
+              ? "<span>" + secondary + " <b>" + fmt(r[2]) + "</b> · " + r[4] + " readings</span>"
+              : "");
+          $("cursor").setAttribute("aria-valuetext", String(r[0]));
+        }
+        $("cursor").oninput = inspect;
+        function move(e) {
+          const box = svg.getBoundingClientRect();
+          $("cursor").value = Math.round(
+            ((((e.clientX - box.left) * width) / box.width - left) / (right - left)) * (points.length - 1),
+          );
+          inspect();
+        }
+        svg.onpointermove = (e) => {
+          if (e.pointerType === "mouse") move(e);
+        };
+        svg.onclick = move;
+        inspect();
+      }
+      const places = [
+        "",
+        "Mykolaiv",
+        "Oleksandrivka",
+        "Oleksiivka",
+        "Pervomaisk",
+        "Pobuzke",
+        "Haivoron",
+        "Stavky",
+        "Hlybochok",
+        "Ladyzhyn",
+        "Mankivka",
+        "Kovalivka",
+        "Sutysky",
+        "Sabariv outlet",
+        "Vinnytsia",
+        "Hushchyntsi",
+        "Khmilnyk",
+        "Shchedrove",
+        "Medzhybizh",
+        "Kopystyn",
+        "Khmelnytskyi",
+        "Chornyi Ostriv",
+        "Voznesensk",
+      ];
+      const km = new Map(
+        atob("/*STATIONS*/")
+          .trim()
+          .split(/\r?\n/)
+          .slice(1)
+          .map((line) => line.split(";").slice(0, 2).map(Number)),
+      );
+      let ids = [],
+        current = [],
+        primary = "",
+        secondary = "";
+      const label = (s) => (custom ? "Station " + s : places[s]);
+      const labels = ["Oxygen dissolved in water", "Nitrate", "Nitrite", "Sulfate", "Phosphate", "Chloride"];
+      $("dictionary").innerHTML =
+        '<div class="scroll">' +
+        columns(
+          ["Indicator", "Field", "Missing readings"],
+          labels.map((v, i) => [v, codes[i], sourceRows.filter((r) => r[i + 2] == null).length]),
+        ) +
+        "</div>";
+      names.forEach((n, i) => $("metric").add(new Option(n, i)));
+      options("period", distinct(estimates.map((x) => year(x[0]))));
+      function view(id) {
+        for (const [tab, area] of [
+          ["explore", "trends"],
+          ["compare", "evaluation"],
+          ["about", "methods"],
+        ]) {
+          $(tab).setAttribute("aria-pressed", id === tab);
+          $(area).hidden = id !== tab;
+        }
+        if (id === "compare") compare();
+        if (id === "explore" && current.length) plot(current);
+      }
+      for (const id of ["explore", "compare", "about"]) $(id).onclick = () => view(id);
+      $("openImport").onclick = () => {
+        $("message").textContent = "";
+        $("imports").showModal();
+      };
+      $("close").onclick = () => $("imports").close();
+      function activate(data) {
+        samples = data;
+        custom = data !== sourceRows;
+        $("match").checked = false;
+        ids = distinct(data.map((r) => r[0]));
+        if (!custom) ids.sort((a, b) => km.get(b) - km.get(a));
+        $("site").replaceChildren();
+        $("rail").replaceChildren();
+        ids.forEach((s, i) => {
+          $("site").add(new Option(custom ? label(s) : label(s) + " · " + s, s));
+          const b = document.createElement("button");
+          b.id = "station" + s;
+          b.title = "Station " + s + (custom ? "" : " · " + km.get(s) + " river km");
+          const x = (n) => Math.round(22 + 9 * Math.sin(n * 1.18));
+          const start = (x(i) + x(i - 1)) / 2,
+            end = (x(i) + x(i + 1)) / 2;
+          b.innerHTML =
+            (custom
+              ? '<div class="node">•</div>'
+              : '<svg width="43" height="43" aria-hidden="true"><path d="M' +
+                start +
+                " 0 Q" +
+                x(i) +
+                " 10 " +
+                x(i) +
+                " 21.5 T" +
+                end +
+                ' 43" fill="none" stroke="currentColor" opacity=".55" stroke-width="2"/><circle cx="' +
+                x(i) +
+                '" cy="21.5" r="4.3" fill="currentColor"/></svg>') +
+            label(s) +
+            (custom ? "" : "<span>" + km.get(s) + "</span>");
+          b.onclick = () => {
+            $("site").value = s;
+            station();
+            window.scrollTo(0, 0);
+          };
+          $("rail").append(b);
+        });
+        $("site").value = custom ? ids[0] : 14;
+        for (const opt of $("metric").options) {
+          opt.disabled = custom && !data.some((r) => r[+opt.value + 2] != null);
+        }
+        const initial = data.find((r) => r.slice(2).some((v) => v != null));
+        if (custom) $("site").value = initial[0];
+        $("metric").value = custom ? initial.slice(2).findIndex((v) => v != null) : 0;
+        $("example").hidden = custom;
+        $("compare").hidden = custom;
+        $("restore").hidden = !custom;
+        $("scope").textContent =
+          (custom ? "Local file" : "Ukraine") +
+          " · " +
+          ids.length +
+          (ids.length === 1 ? " station" : " stations");
+        $("river").textContent = custom ? "Your measurements" : "Southern Bug";
+        $("direction").textContent = custom ? "Station ID" : "Upstream to mouth ↓";
+        $("distance").hidden = custom;
+        $("railNote").hidden = custom;
+        $("status").textContent = custom
+          ? "Local CSV · " + data.length + " rows · Stored in this tab only"
+          : "";
+        $("records").open = false;
+        $("overlay").replaceChildren();
+        station();
+      }
+      $("example").onclick = () => {
+        $("site").value = "14";
+        $("metric").value = "0";
+        station();
+        $("overlay").value = "13";
+        $("match").checked = true;
+        update();
+        window.scrollTo(0, 0);
+      };
+      function station() {
+        const s = +$("site").value;
+        if (custom) {
+          const stationRows = samples.filter((r) => r[0] === s);
+          if (!stationRows.some((r) => r[+$("metric").value + 2] != null)) {
+            const k = codes.findIndex((_, i) => stationRows.some((r) => r[i + 2] != null));
+            if (k >= 0) $("metric").value = k;
+          }
+        }
+        const years = distinct(samples.filter((r) => r[0] === s).map((r) => year(r[1])));
+        for (const id of ["from", "to"]) {
+          $(id).replaceChildren();
+          options(id, years);
+        }
+        $("to").value = years.at(-1);
+        const old = $("overlay").value;
+        $("overlay").replaceChildren(new Option("No comparison", "none"));
+        if (!custom) $("overlay").add(new Option("Random forest", "forest"));
+        for (const id of ids) if (id !== s) $("overlay").add(new Option(label(id), id));
+        $("overlay").value = old && old !== String(s) ? old : custom ? "none" : "forest";
+        for (const b of $("rail").children) b.setAttribute("aria-pressed", b.id === "station" + s);
+        const b = $("station" + s),
+          rail = $("rail");
+        if (b.offsetTop < rail.scrollTop || b.offsetTop + 43 > rail.scrollTop + rail.clientHeight)
+          rail.scrollTop = b.offsetTop - rail.clientHeight / 2;
+        $("loc").textContent = custom
+          ? "Local file · " + years[0] + "–" + years.at(-1)
+          : "Southern Bug  /  Ukraine  /  Station " + s;
+        $("place").textContent = label(s);
+        $("context").textContent =
+          (custom ? "" : km.get(s) + " river km   ·   ") +
+          years[0] +
+          "–" +
+          years.at(-1) +
+          "   ·   " +
+          years.length +
+          " sampled " +
+          (years.length === 1 ? "year" : "years");
+        current = [];
+        view("explore");
+        update();
+      }
+      function groupByMonth(rows, k) {
+        const groups = new Map();
+        for (const r of rows) {
+          if (r[k + 2] == null) continue;
+          const key = r[1].slice(0, 7);
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push([r[1], r[k + 2]]);
+        }
+        return groups;
+      }
+      const signed = (n) => (n > 0 ? "+" : "") + fmt(n);
+      const monthName = (m) =>
+        new Date(m + "-01T00:00Z").toLocaleDateString("en-GB", {
+          month: "short",
+          year: "numeric",
+          timeZone: "UTC",
+        });
+      function pairedView(local, other, k, common, mode) {
+        const block = $("paired");
+        block.hidden = mode === "none" || mode === "forest";
+        $("pairContent").hidden = !common.length;
+        $("pairTable").replaceChildren();
+        $("pairTable").parentElement.ontoggle = null;
+        $("commonOnly").onclick = null;
+        $("gapDetail").replaceChildren();
+        $("pairStats").replaceChildren();
+        $("sensitivity").textContent = "";
+        $("gapCaption").textContent = "";
+        $("inspect").replaceChildren();
+        $("inspect").onchange = null;
+        $("gapChart").replaceChildren();
+        $("extreme").onclick = null;
+        if (block.hidden) return;
+        $("pairHint").textContent = common.length
+          ? names[k] +
+            " at " +
+            primary +
+            " minus " +
+            secondary +
+            ". We average the readings at each station within each shared month, then give each month one vote. The annual chart above counts each reading separately."
+          : "The stations share no months with valid " +
+            names[k].toLowerCase() +
+            " readings in this period. Choose a wider range or another station.";
+        if (!common.length) return;
+        const left = groupByMonth(local, k),
+          right = groupByMonth(other, k);
+        const pairs = common.map((m) => {
+          const a = left.get(m),
+            b = right.get(m);
+          const x = avg(a.map((r) => r[1])),
+            y = avg(b.map((r) => r[1]));
+          return { m, a, b, x, y, gap: x - y };
+        });
+        const n = pairs.length,
+          ordered = pairs.map((p) => p.gap).sort((a, b) => a - b);
+        const center = (ordered[Math.floor((n - 1) / 2)] + ordered[Math.floor(n / 2)]) / 2;
+        const mean = avg(ordered);
+        const largest = pairs.reduce((best, p) => (Math.abs(best.gap) >= Math.abs(p.gap) ? best : p));
+        const remaining = avg(pairs.filter((p) => p !== largest).map((p) => p.gap));
+        $("pairStats").innerHTML = [
+          ["Shared months", n],
+          ["Mean difference", signed(mean)],
+          ["Median difference", signed(center)],
+        ]
+          .map(([name, val]) => "<div><small>" + name + '</small><div class="value">' + val + "</div></div>")
+          .join("");
+        $("sensitivity").textContent =
+          n === 1
+            ? "Only one month overlaps. A single difference cannot establish a trend."
+            : "Sensitivity check. Leaving out " +
+              monthName(largest.m) +
+              " changes the mean difference from " +
+              signed(mean) +
+              " to " +
+              signed(remaining) +
+              ". All observations remain in the analysis. Different sampling days can affect this comparison.";
+        $("commonOnly").textContent = $("match").checked
+          ? "Show all months above"
+          : "Show only shared months above";
+        $("commonOnly").onclick = () => {
+          $("match").checked = !$("match").checked;
+          update();
+        };
+        const select = $("inspect");
+        for (const p of pairs) select.add(new Option(monthName(p.m), p.m));
+        const scale = Math.abs(largest.gap) || 1;
+        const index = (m) => Number(m.slice(0, 4)) * 12 + Number(m.slice(5));
+        const first = index(pairs[0].m),
+          span = index(pairs.at(-1).m) - first;
+        const x = (m) => (span ? 36 + (828 * (index(m) - first)) / span : 450);
+        let svg =
+          '<svg viewBox="0 0 900 197" role="img" aria-label="Monthly differences by date, available in the table below"><path stroke="#9fb7af" d="M28 82H872"/><text x="5" y="87" fill="#486261" font-size="16">0</text>';
+        const bar = Math.max(0.45, Math.min(12, 620 / (span + 1)));
+        for (const p of pairs) {
+          const y = 82 - 72 * (p.gap / scale);
+          svg +=
+            '<path d="M' +
+            x(p.m) +
+            " 82V" +
+            y +
+            '" stroke="' +
+            (p.gap > 0 ? "#006c62" : "#b34917") +
+            '" stroke-width="' +
+            bar +
+            '"><title>' +
+            monthName(p.m) +
+            " · " +
+            signed(p.gap) +
+            "</title></path>";
+        }
+        const tickCount = span < 12 ? 1 : span < 80 ? 3 : 5;
+        for (let i = 0; i <= tickCount; i++) {
+          if (span === 0 && i) continue;
+          const idx = first + Math.round((span * i) / tickCount),
+            tickX = span ? 36 + (828 * (idx - first)) / span : 450;
+          svg +=
+            '<text text-anchor="middle" fill="#486261" x="' +
+            tickX +
+            '" y="189" font-size="16">' +
+            (span < 12 ? String(idx - 1 - Math.floor((idx - 1) / 12) * 12 + 1).padStart(2, "0") + "/" : "") +
+            Math.floor((idx - 1) / 12) +
+            "</text>";
+        }
+        svg += '<g id="gapPointer"></g></svg>';
+        $("gapChart").innerHTML = svg;
+        $("gapCaption").textContent =
+          monthName(pairs[0].m) +
+          " – " +
+          monthName(pairs.at(-1).m) +
+          ". Bars above zero mean " +
+          primary +
+          " was higher. Missing months and ties have no bar. Select a bar or use the month list." +
+          ($("gapChart").scrollWidth > $("gapChart").clientWidth
+            ? " Swipe the chart to see more dates."
+            : "");
+        function show(p) {
+          select.value = p.m;
+          const cx = x(p.m);
+          const viewport = $("gapChart");
+          viewport.scrollLeft = (viewport.scrollWidth * cx) / 900 - viewport.clientWidth / 2;
+          $("gapPointer").innerHTML =
+            '<path d="M' +
+            cx +
+            ' 6V158" stroke="#183c37" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="' +
+            cx +
+            '" cy="' +
+            (82 - 72 * (p.gap / scale)) +
+            '" r="6" fill="#183c37" stroke="white" stroke-width="2"/>';
+          const readings = (site, rows, value) =>
+            rows.length === 1
+              ? "<p><b>" + site + " · " + fmt(value) + "</b> &nbsp; " + rows[0][0] + "</p>"
+              : "<p><b>" +
+                site +
+                " · " +
+                fmt(value) +
+                "</b> &nbsp; " +
+                rows.map(([date, v]) => date + " (" + fmt(v) + ")").join(" · ") +
+                "</p>";
+          $("gapDetail").innerHTML =
+            "<h3>" +
+            monthName(p.m) +
+            " · Difference " +
+            signed(p.gap) +
+            "</h3>" +
+            readings(primary, p.a, p.x) +
+            readings(secondary, p.b, p.y);
+        }
+        select.onchange = () => show(pairs[select.selectedIndex]);
+        $("extreme").onclick = () => show(largest);
+        const chart = $("gapChart").firstElementChild;
+        chart.onclick = (e) => {
+          const loc = new DOMPoint(e.clientX, e.clientY).matrixTransform(chart.getScreenCTM().inverse()).x;
+          show(pairs.reduce((best, p) => (Math.abs(x(best.m) - loc) <= Math.abs(x(p.m) - loc) ? best : p)));
+        };
+        show(largest);
+        const details = $("pairTable").parentElement;
+        details.ontoggle = () => {
+          if (details.open)
+            $("pairTable").innerHTML = columns(
+              ["Month", primary, "Count", secondary, "Count", "Difference"],
+              pairs.map((p) => [p.m, fmt(p.x), p.a.length, fmt(p.y), p.b.length, signed(p.gap)]),
+            );
+        };
+        if (details.open) details.ontoggle();
+      }
+
+      $("study").onclick = () => {
+        $("example").click();
+        $("paired").scrollIntoView();
+      };
+      $("swap").onclick = () => {
+        const previous = $("site").value,
+          other = $("overlay").value,
+          lo = $("from").value,
+          hi = $("to").value;
+        $("site").value = other;
+        station();
+        $("overlay").value = previous;
+        for (const [id, v] of [
+          ["from", lo],
+          ["to", hi],
+        ]) {
+          const sel = $(id);
+          if (!Array.from(sel.options).some((o) => o.value === v))
+            sel.add(
+              new Option(v, v),
+              Array.from(sel.options).find((o) => Number(o.value) > Number(v)) || null,
+            );
+          sel.value = v;
+        }
+        update();
+      };
+      function update() {
+        const s = +$("site").value,
+          k = +$("metric").value,
+          lo = +$("from").value,
+          hi = +$("to").value,
+          mode = $("overlay").value;
+        const rows = samples.filter((r) => year(r[1]) >= lo && year(r[1]) <= hi);
+        let local = rows.filter((r) => r[0] === s),
+          other = rows.filter((r) => r[0] === +mode);
+        const paired = mode !== "none" && mode !== "forest";
+        $("matchRow").hidden = !paired;
+        const monthSet = (list) => new Set(list.filter((r) => r[k + 2] != null).map((r) => r[1].slice(0, 7)));
+        const aMonths = monthSet(local),
+          bMonths = monthSet(other);
+        const common = [...aMonths].filter((m) => bMonths.has(m));
+        const matched = paired && $("match").checked;
+        if (matched) {
+          local = local.filter((r) => bMonths.has(r[1].slice(0, 7)) && aMonths.has(r[1].slice(0, 7)));
+          other = other.filter((r) => aMonths.has(r[1].slice(0, 7)) && bMonths.has(r[1].slice(0, 7)));
+        }
+        const data = local.map((r) => [
+          r[1],
+          r[k + 2],
+          custom ? null : forecast.get([r[1], s, codes[k]].join()),
+        ]);
+        const vals = data.map((r) => r[1]).filter((v) => v != null);
+        primary = label(s);
+        secondary = mode === "none" ? "" : mode === "forest" ? "Forest estimate" : label(+mode);
+        $("legend").innerHTML =
+          "<span>" + primary + "</span>" + (secondary ? "<span>" + secondary + "</span>" : "");
+        $("study").hidden = custom || paired;
+        pairedView(local, other, k, common, mode);
+        const items = [
+          ["Readings", vals.length + " / " + local.length],
+          ["Mean", fmt(avg(vals))],
+          ["Minimum", vals.length ? fmt(Math.min(...vals)) : "—"],
+          ["Maximum", vals.length ? fmt(Math.max(...vals)) : "—"],
+        ];
+        $("summary").innerHTML = items
+          .map(([l, v]) => "<div><small>" + l + '</small><div class="value">' + v + "</div></div>")
+          .join("");
+        $("title").textContent = names[k] + " · Annual means";
+        const byYear = new Map(),
+          altByYear = new Map();
+        for (const r of data) {
+          if (r[1] == null) continue;
+          const y = year(r[0]);
+          if (!byYear.has(y)) byYear.set(y, []);
+          byYear.get(y).push(r);
+        }
+        for (const r of other) {
+          if (r[k + 2] == null) continue;
+          const y = year(r[1]);
+          if (!altByYear.has(y)) altByYear.set(y, []);
+          altByYear.get(y).push(r[k + 2]);
+        }
+        current = Array.from({ length: hi - lo + 1 }, (_, i) => {
+          const a = byYear.get(lo + i) || [];
+          const alt =
+            mode === "forest" ? a.map((r) => r[2]).filter((v) => v != null) : altByYear.get(lo + i) || [];
+          return [lo + i, avg(a.map((r) => r[1])), avg(alt), a.length, alt.length];
+        });
+        const shared = current.filter((r) => r[3] && r[4]);
+        const best = shared.at(-1) || current.filter((r) => r[3]).at(-1) || current.at(-1);
+        $("cursor").max = current.length - 1;
+        $("cursor").value = best[0] - lo;
+        $("cursor").hidden = current.length === 1;
+        plot(current);
+        const pairs = data.filter((r) => r[2] != null);
+        let note = "No readings for this indicator and period.";
+        if (vals.length) {
+          if (mode === "forest")
+            note = pairs.length
+              ? "Mean absolute error of " +
+                fmt(avg(pairs.map((r) => Math.abs(r[1] - r[2])))) +
+                " across " +
+                pairs.length +
+                " test readings. Each estimate uses earlier years only."
+              : "No estimates here. Testing starts in 2016 and requires previous station history.";
+          else if (mode !== "none")
+            note = shared.length
+              ? shared.length +
+                " years with readings at both stations. Sampling dates may differ. Summary values are for " +
+                primary +
+                "."
+              : "No shared years. Choose a different comparison station or range.";
+          else
+            note =
+              "Each point averages the available readings for that year. Gaps indicate years without readings.";
+        }
+        if (paired) {
+          note =
+            secondary +
+            " mean " +
+            fmt(avg(other.map((r) => r[k + 2]).filter((v) => v != null))) +
+            " · " +
+            common.length +
+            " shared calendar months. " +
+            (matched
+              ? "Only readings in these months are included. "
+              : "All available months are included. ") +
+            (common.length ? "Sample counts can differ. " : "Try a wider period or another station. ") +
+            "Summary values are for " +
+            primary +
+            ".";
+        }
+        $("download").disabled = custom && !vals.length;
+        $("annotation").textContent =
+          note +
+          (custom ? "" : " Units unconfirmed.") +
+          (!custom && hi === 2021 ? " The 2021 record is partial." : "");
+        $("annual").innerHTML = columns(
+          ["Year", primary, "Count", ...(secondary ? [secondary, "Count"] : [])],
+          current.map((r) => [r[0], fmt(r[1]), r[3], ...(secondary ? [fmt(r[2]), r[4]] : [])]),
+        );
+        const focus = $("focus");
+        focus.replaceChildren(new Option("All years", "all"));
+        options(
+          "focus",
+          current.map((r) => r[0]),
+        );
+        function calendar() {
+          const full = focus.value === "all";
+          const subset = data.filter((r) => full || year(r[0]) === +focus.value);
+          const yearRows = current.filter((r) => full || r[0] === +focus.value);
+          const monthly = new Map();
+          for (const [d, v] of subset)
+            if (v != null) monthly.set(d.slice(0, 7), (monthly.get(d.slice(0, 7)) || 0) + 1);
+          $("calendarNote").textContent =
+            primary +
+            " · " +
+            names[k] +
+            ". Each cell counts usable readings. " +
+            monthly.size +
+            " of " +
+            12 * yearRows.length +
+            " months have data.";
+          $("calendar").innerHTML =
+            "<b>Year</b>" +
+            Array.from("JFMAMJJASOND", (m) => "<div>" + m + "</div>").join("") +
+            yearRows
+              .map(
+                ([yr]) =>
+                  "<b>" +
+                  yr +
+                  "</b>" +
+                  Array.from({ length: 12 }, (_, j) => {
+                    const key = yr + "-" + String(j + 1).padStart(2, "0"),
+                      count = monthly.get(key) || 0;
+                    return (
+                      '<span class="m' +
+                      Math.min(count, 3) +
+                      '" title="' +
+                      key +
+                      " · " +
+                      count +
+                      ' readings">' +
+                      (count || "–") +
+                      "</span>"
+                    );
+                  }).join(""),
+              )
+              .join("");
+          $("recordNote").textContent = subset.length + " samples · A dash means no value is available.";
+          let offset = 0;
+          function page() {
+            $("rows").innerHTML = columns(
+              ["Date", "Reading", ...(mode === "forest" ? ["Forest"] : [])],
+              subset
+                .slice(offset, offset + 50)
+                .map(([d, v, f]) => [d, fmt(v), ...(mode === "forest" ? [fmt(f)] : [])]),
+            );
+            $("rows").scrollTop = 0;
+            $("pager").hidden = subset.length <= 50;
+            $("pageCount").textContent =
+              offset + 1 + "–" + Math.min(offset + 50, subset.length) + " of " + subset.length;
+            $("prevPage").disabled = offset === 0;
+            $("nextPage").disabled = offset + 50 >= subset.length;
+          }
+          $("prevPage").onclick = () => {
+            offset -= 50;
+            page();
+          };
+          $("nextPage").onclick = () => {
+            offset += 50;
+            page();
+          };
+          page();
+        }
+        focus.onchange = calendar;
+        calendar();
+        $("download").textContent = custom ? "Save selection ↓" : "Original CSV ↓";
+        $("download").onclick = custom
+          ? () =>
+              csv("station-" + s + "-" + codes[k] + "-" + lo + "-" + hi, [
+                ["id", "date", codes[k]],
+                ...data.map((r) => [s, r[0], r[1]]),
+              ])
+          : () => {
+              const a = document.createElement("a");
+              a.download = "PB_All_2000_2021.csv";
+              a.href = "data:text/csv;base64," + source64;
+              a.click();
+            };
+      }
+      function compare() {
+        const rows = estimates.filter((r) => !$("period").value || year(r[0]) === +$("period").value);
+        const equal = $("weight").value === "station";
+        const table = codes.map((c, i) => {
+          const group = rows.filter((r) => r[2] === c);
+          const sites = distinct(group.map((r) => r[1]));
+          const scores = [3, 4, 5].map((j) => {
+            const err = (r) => Math.abs(r[j] - observed.get(r[0] + "-" + r[1])[i + 2]);
+            return equal
+              ? avg(sites.map((s) => avg(group.filter((r) => r[1] === s).map(err))))
+              : avg(group.map(err));
+          });
+          return [names[i], group.length, sites.length, ...scores];
+        });
+        $("results").innerHTML = columns(
+          ["Indicator", "Readings", "Stations", "Forest", "Station median", "Seasonal median"],
+          table.map((r) => [...r.slice(0, 3), ...r.slice(3).map(fmt)]),
+        );
+        table.forEach((r, i) => {
+          const j = r.slice(3).indexOf(Math.min(...r.slice(3)));
+          $("results").querySelectorAll("tbody tr")[i].cells[j + 3].className = "best";
+        });
+        const wins = table.filter((r) => r[3] < Math.min(r[4], r[5])).length;
+        $("finding").textContent =
+          "The forest has the lowest error for " +
+          wins +
+          " of 6 indicators. " +
+          table
+            .filter((r) => r[3] > Math.min(r[4], r[5]))
+            .map((r) => r[0] + " favours the " + (r[4] < r[5] ? "station" : "seasonal") + " median.")
+            .join(" ");
+        $("weightNote").textContent = equal
+          ? "First average errors at each station, then average those station scores. A sparse station counts as much as a frequent one."
+          : "Every reading counts equally. Stations sampled more often have more influence.";
+        $("export").onclick = () =>
+          csv("evaluation-" + ($("period").value || "all"), [
+            ["date", "station", "indicator", "forest", "station_median", "seasonal_median"],
+            ...rows,
+          ]);
+      }
+      $("match").onchange = update;
+      $("site").onchange = station;
+      $("metric").onchange = update;
+      $("overlay").onchange = update;
+      $("period").onchange = compare;
+      $("weight").onchange = compare;
+      for (const id of ["from", "to"])
+        $(id).onchange = () => {
+          if (+$("from").value > +$("to").value) $(id === "from" ? "to" : "from").value = $(id).value;
+          update();
+        };
+      window.onresize = () => {
+        if (!$("trends").hidden && current.length) plot(current);
+      };
+      activate(sourceRows);
+    </script>
+  </body>
+</html>

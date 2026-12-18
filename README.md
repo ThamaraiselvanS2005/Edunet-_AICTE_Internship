@@ -1,0 +1,145 @@
+# River Atlas · v0.4.0
+
+[Open the live dashboard](https://river-atlas-thamaraiselvan.cifera-3832.chatgpt.site) · [Case study](CASE-STUDY.md) · [Release notes](CHANGELOG.md)
+
+**How much can sampling dates change the story a chart tells?**
+
+Explore 2,861 historical samples across 22 stations on Ukraine’s Southern Bug River. Compare two sites, restrict the comparison to months when both reported a reading, then inspect individual observations. Runs offline, with no account or server required.
+
+![River Atlas showing annual dissolved oxygen readings at Vinnytsia](preview.png)
+
+## Start with a comparison
+
+1. Download the project, extract it and open **index.html** in a browser.
+2. Select **Methods → Explore those 147 months**. This compares dissolved oxygen readings at Vinnytsia and the Sabariv outlet.
+3. Switch off **Only months sampled at both stations**. Vinnytsia’s mean changes from 8.6088 to 8.9123. Check the calendar to see which months contribute.
+
+The annual chart includes every valid reading in the selected months. Shared months can have different sample counts at the two stations. The comparison panel first averages within each station and month, then assigns equal weight to each shared month. Neither approach aligns exact sampling days.
+
+## Investigate a large difference
+
+Select **Try a station comparison**. The panel opens on December 2009, the largest absolute difference for this pair. Both stations were sampled on 8 December. Vinnytsia recorded 9.6 and station 13 recorded 63.0. The second reading needs source verification. The app keeps it and shows how much it influences the mean.
+
+| Statistic | Vinnytsia minus station 13 |
+|---|---:|
+| Mean across all 147 shared months | +0.0791 |
+| Median of the same 147 differences | +0.3000 |
+| Mean excluding December 2009 for comparison only | +0.4454 |
+
+![Shared-month comparison and source record inspection](comparison.png)
+
+Use **Swap stations** to check the sign. Select another month to inspect dates and values. This is a descriptive comparison. It cannot establish the cause of a change or determine water safety.
+
+[Read the project case study](CASE-STUDY.md) · [Review test coverage](VALIDATION.md)
+
+The station list follows river kilometres from upstream to downstream. Its spacing is schematic.
+
+## What the dashboard measures
+
+The yearly chart includes a keyboard-operated year slider, individual readings and annual tables. Model tests evaluate predictions on later years. Under **Give equal weight to**, compare an average over readings with an average over station errors. The difference reveals how much influence frequently sampled stations have.
+
+The reference download preserves the original measurements file. The prediction export contains model estimates. Imported files support a separate filtered export.
+
+## Import your own data
+
+Choose **Import CSV → Download example** to try the format. Choose a local file, select a station and indicator, and download the selection. Restore river data returns to the historical study. Files stay in browser memory and disappear on reload. Uploaded readings do not train the model or enter the API.
+
+```csv
+id,date,O2,NO3
+1,2023-01-01,9.2,1.5
+1,2024-01-01,8.4,
+```
+
+Use plain numeric fields separated by commas or semicolons, a positive integer station ID and one row per date and station. Supported dates span 1900–2099 in YYYY-MM-DD or DD.MM.YYYY format. Supply at least one indicator from the table below. Use blanks for missing readings. Limit files to 2 MB, 10,000 rows and 250 stations. Quoted delimiters and doubled quotes are supported in single-line fields. Multiline fields and decimal commas are unsupported.
+
+## Python package and local API
+
+From the project directory, install the requirements below and run `python -m pip install .`. The package contains code only. Pass the path to a semicolon-delimited CSV in the original format (all six indicator columns and DD.MM.YYYY dates).
+
+```python
+from river_atlas import read_data, evaluate_year, compare_months
+frame = read_data("PB_All_2000_2021.csv")
+predictions = evaluate_year(frame, "NO3", 2020)
+print(predictions.head())
+print(compare_months(frame, 14, 13, "O2"))
+```
+
+Start a read-only local API with `python -m uvicorn api:app --host 127.0.0.1`. Visit [interactive documentation](http://127.0.0.1:8000/docs), [station list](http://127.0.0.1:8000/stations) or [station 14 summary](http://127.0.0.1:8000/stations/14/summary?indicator=O2&start=2015&end=2018). Missing units are returned as null. The API reads the bundled reference data only. [Compare stations 14 and 13](http://127.0.0.1:8000/stations/14/compare/13?indicator=O2) returns paired summaries. A missing overlap returns HTTP 404. Identical station IDs or reversed years return HTTP 422.
+
+See [data attribution](DATA.md) and [contribution guide](CONTRIBUTING.md).
+
+## Try these questions
+
+- How much do sampling periods vary? Compare stations 1 and 5. Their records cover different periods, so comparing their averages directly can mislead.
+- Does a more complex model always help? Open Model tests and compare nitrite with chloride. Change the test year to see how the errors vary.
+- Which values are missing? Select a station and date range. Inspect the monthly counts and individual readings. The Methods view lists missing readings across the original dataset.
+
+## Model evaluation
+
+Each year from 2016 through 2021 is evaluated independently. All training dates precede January 1 of the test year. A model receives the station ID, year and month of each sample. It cannot see that year's measurements. This evaluates estimates at known sampling dates, not the timing of future samples.
+
+| Indicator | Test readings | Forest MAE | Station median MAE | Seasonal median MAE |
+|---|---:|---:|---:|---:|
+| Dissolved oxygen | 648 | **2.0473** | 2.1421 | 2.0783 |
+| Nitrate | 648 | **2.2516** | 2.6277 | 2.3961 |
+| Nitrite | 648 | 0.1947 | **0.1168** | 0.1453 |
+| Sulfate | 600 | **16.8854** | 20.7779 | 20.6923 |
+| Phosphate | 648 | **0.4853** | 0.5716 | 0.5338 |
+| Chloride | 600 | **15.7457** | 34.9994 | 30.9787 |
+
+Mean absolute error (MAE) is the average absolute difference between a prediction and the observed value. Compare methods within a row only. For the table above each eligible reading carries equal weight. To reproduce the alternative weighting, call `scores(backtest(frame), equal_stations=True)` after importing both functions from river_atlas. The same station can contribute many readings. These differences do not establish statistical significance.
+
+Each indicator uses its own 64-tree random forest with a minimum of four samples per leaf and seed 42. Station IDs are one-hot encoded. Month is encoded as a sine and cosine pair. The simpler methods use the station median or station-month median from earlier data. When a station lacks history for a particular month, the seasonal method uses the station median. A station with no earlier data for that indicator is excluded from all three methods for that year.
+
+## Data and limits
+
+The input is [PB_All_2000_2021.csv](https://github.com/ThamaraiselvanS2005/Edunet-_AICTE_Internship/blob/main/PB_All_2000_2021.csv) from the original internship repository. Its Git blob ID is bd708c718fc5abdcda323e39d844e9ab299b0b45. The CSV uses semicolons and day.month.year dates. The dashboard uses six of the available measurement columns.
+
+| Source column | Meaning | Missing |
+|---|---|---:|
+| O2 | Dissolved oxygen | 3 |
+| NO3 | Nitrate | 1 |
+| NO2 | Nitrite | 3 |
+| SO4 | Sulfate | 49 |
+| PO4 | Phosphate | 28 |
+| CL | Chloride | 49 |
+
+Only the missing indicator is skipped for each sample. Unusual values remain visible, including the chloride reading of 5615.28 at station 1 on 2 September 2015. Verify extreme readings with the data provider before interpreting them. The final year contains just 22 samples and ends on 7 April 2021. Annual averages are unweighted means of available observations.
+
+The Southern Bug River measurements are credited to Vitalii Mokin under [CC BY-ND 4.0](DATA.md). Measurement units remain unverified. Do not use this educational analysis for drinking-water decisions or long-range forecasting. A forest cannot reliably extrapolate trends beyond its training range.
+
+## Reproduce the dashboard
+
+Use Python 3.12. Run these commands from this folder in a fresh virtual environment.
+
+```sh
+python -m pip install -r requirements.txt
+python -m unittest -v
+python build.py
+```
+
+Open the regenerated index.html locally. An optional Streamlit wrapper is available with `python -m streamlit run app.py`. For a static host, serve only index.html. It embeds the visible measurements and estimates. Keep the embedded dataset and its attribution intact.
+
+For end-to-end checks, run the following commands.
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python check_browser.py
+```
+
+## Project structure
+
+- river_atlas/core.py validates the source, trains the estimators and computes test errors.
+- dashboard.html is the source template. Edit this file instead of the generated page.
+- build.py embeds the measurements and estimates into index.html.
+- test_model.py tests missingness, invalid records, future-data isolation, unseen stations and baseline calculations.
+- check_browser.py exercises controls, responsive widths and CSV exports.
+
+The [original notebook](https://github.com/ThamaraiselvanS2005/Edunet-_AICTE_Internship/blob/main/FULL_WaterQualityPrediction.ipynb) documents the internship experiments. The dashboard uses a separate evaluation pipeline. It does not load external pickle files.
+
+When reporting an issue, include the station, indicator, date range, expected result and the corresponding source row. Keep model changes reproducible and compare against both baselines.
+
+## Typography
+
+Manrope variable (Latin, weights 200–800) from @fontsource-variable/manrope 5.3.2 is embedded locally. See [SIL Open Font License](fonts/OFL.txt). No font service is required.
