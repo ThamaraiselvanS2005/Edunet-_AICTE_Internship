@@ -93,7 +93,7 @@ Each indicator uses its own 64-tree random forest with a minimum of four samples
 
 ## Data and limits
 
-The input is [PB_All_2000_2021.csv](https://github.com/ThamaraiselvanS2005/Edunet-_AICTE_Internship/blob/main/PB_All_2000_2021.csv) from the original internship repository. Its Git blob ID is bd708c718fc5abdcda323e39d844e9ab299b0b45. The CSV uses semicolons and day.month.year dates. The dashboard uses six of the available measurement columns.
+The input is [PB_All_2000_2021.csv](./PB_All_2000_2021.csv) from the original internship repository. Its Git blob ID is bd708c718fc5abdcda323e39d844e9ab299b0b45. The CSV uses semicolons and day.month.year dates. The dashboard uses six of the available measurement columns.
 
 | Source column | Meaning | Missing |
 |---|---|---:|
@@ -136,7 +136,7 @@ python check_browser.py
 - test_model.py tests missingness, invalid records, future-data isolation, unseen stations and baseline calculations.
 - check_browser.py exercises controls, responsive widths and CSV exports.
 
-The [original notebook](https://github.com/ThamaraiselvanS2005/Edunet-_AICTE_Internship/blob/main/FULL_WaterQualityPrediction.ipynb) documents the internship experiments. The dashboard uses a separate evaluation pipeline. It does not load external pickle files.
+The [original notebook](./FULL_WaterQualityPrediction.ipynb) documents the internship experiments. The dashboard uses a separate evaluation pipeline. It does not load external pickle files.
 
 When reporting an issue, include the station, indicator, date range, expected result and the corresponding source row. Keep model changes reproducible and compare against both baselines.
 
