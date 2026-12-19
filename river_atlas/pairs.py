@@ -2,12 +2,17 @@
 from .core import TARGETS
 
 
-def compare_months(frame, station, other, indicator, start=2000, end=2021):
+def compare_months(frame, station, other, indicator, start=2000, end=2021, *, same_dates=False):
     """Average each site's observations within month before pairing by year-month."""
     if station == other or start > end or indicator not in TARGETS:
         raise ValueError("Choose different stations, a supported indicator and ordered years")
     df = frame[frame.id.isin([station, other]) & frame.date.dt.year.between(start, end)]
     df = df.dropna(subset=[indicator])
+    if same_dates:
+        both = df.groupby(df.date.dt.date)["id"].transform("nunique").eq(2)
+        df = df.loc[both]
+        if df.empty:
+            raise ValueError("No shared dates for this selection")
     groups = df.groupby([df.date.dt.strftime('%Y-%m'), 'id'])[indicator]
     means = groups.mean().unstack().reindex(columns=[station, other]).dropna()
     if means.empty:
@@ -26,3 +31,30 @@ def compare_months(frame, station, other, indicator, start=2000, end=2021):
         "difference_that_month": float(delta.loc[offset]),
         "mean_without_that_month": float(delta.drop(offset).mean()) if len(delta)>1 else None,
     }
+
+
+def station_matches(frame, station, indicator, start=2000, end=2021, *, rank="months"):
+    """Count overlap among valid samples in an inclusive range, including zeroes."""
+    if indicator not in TARGETS or start > end or rank not in ("months", "dates"):
+        raise ValueError("Choose a valid indicator, period and ranking")
+    sites = set(map(int, frame.id.unique()))
+    if station not in sites:
+        raise KeyError("Unknown station")
+    valid = frame.loc[frame.date.dt.year.between(start, end) & frame[indicator].notna()]
+    dates = {int(i): set(group.date.dt.date) for i, group in valid.groupby("id")}
+    own = dates.get(station, set())
+    months = {(d.year, d.month) for d in own}
+    matches = []
+    for other in sites - {station}:
+        days = dates.get(other, set())
+        paired = own & days
+        shared = months & {(d.year, d.month) for d in days}
+        matches.append({
+            "station": other,
+            "shared_months": len(shared),
+            "shared_dates": len(paired),
+            "months_with_shared_dates": len({(d.year, d.month) for d in paired}),
+        })
+    matches.sort(key=lambda r: (-r["shared_" + rank], -r["shared_months"],
+                                -r["shared_dates"], r["station"]))
+    return matches

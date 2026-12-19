@@ -1,4 +1,14 @@
-# River Atlas 0.4.0 · 18 December 2026
+# River Atlas 0.5.0 · 19 December 2026
+
+- Use a blue palette with contrasting amber for secondary readings and estimates.
+- Find stations with overlapping samples by indicator and date range. Search by ID or name.
+- Compare only readings taken on the same date, keeping equal weighting across months.
+- Print a comparison summary with dates, sample counts and a sensitivity check.
+- Try both matching methods with the two-station example in Import CSV.
+- Add Python and local API support for overlap rankings and same-date comparisons.
+- Preserve the original comparison default, reference CSVs and historical model results.
+
+## River Atlas 0.4.0 · 18 December 2026
 
 - Compare monthly averages at two stations with equal month weighting and trace the largest difference to dated observations.
 - Add station swapping, sensitivity checks, paginated records and a read-only comparison API.

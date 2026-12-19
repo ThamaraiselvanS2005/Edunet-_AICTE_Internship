@@ -1,12 +1,25 @@
-# River Atlas · v0.4.0
+# River Atlas · v0.5.0
 
-[Open the live dashboard](https://river-atlas-thamaraiselvan.cifera-3832.chatgpt.site) · [Case study](CASE-STUDY.md) · [Download v0.4.0](https://github.com/ThamaraiselvanS2005/river-atlas/releases/tag/v0.4.0) · [Contribute](CONTRIBUTING.md)
+[Public demo](https://river-atlas-thamaraiselvan.cifera-3832.chatgpt.site) · [Case study](CASE-STUDY.md) · [Download v0.5.0](https://github.com/ThamaraiselvanS2005/river-atlas/releases/tag/v0.5.0) · [Contribute](CONTRIBUTING.md)
 
 **How much can sampling dates change the story a chart tells?**
 
 Explore 2,861 historical samples across 22 stations on Ukraine’s Southern Bug River. Compare two sites, restrict the comparison to months when both reported a reading, then inspect individual observations. Runs offline, with no account or server required.
 
 ![River Atlas showing annual dissolved oxygen readings at Vinnytsia](preview.png)
+
+## Find a station with comparable records
+
+Open **index.html** from this version to try the new controls offline. No Python installation is needed.
+
+1. Start at Vinnytsia, station 14. Keep dissolved oxygen and the full 2000–2021 range.
+2. Choose **Find matching stations**. Search for **13**. The strip shows when Sabariv outlet has readings in common with Vinnytsia. Dark marks mean at least one date matches. Light marks indicate different days in the same month.
+3. Select the row to compare all 147 shared months. Select **Use same dates only** to retain 141 matched dates across 139 months. The mean difference changes from +0.0791 to +0.0964.
+4. Choose **Print summary** to print the monthly result or use your browser’s Save as PDF option. The summary includes sample counts, station order, method and the effect of the largest gap.
+
+![Station finder with monthly coverage and exact date counts](matches.png)
+
+**What counts as a match?** A station needs a recorded value for the chosen indicator. Missing values are excluded. Zero is valid. Two samples on the same day may still have been taken at different times. The finder ranks overlap, not environmental similarity or data quality.
 
 ## Start with a comparison
 
@@ -18,7 +31,7 @@ The annual chart includes every valid reading in the selected months. Shared mon
 
 ## Investigate a large difference
 
-Select **Try a station comparison**. The panel opens on December 2009, the largest absolute difference for this pair. Both stations were sampled on 8 December. Vinnytsia recorded 9.6 and station 13 recorded 63.0. The second reading needs source verification. The app keeps it and shows how much it influences the mean.
+From a fresh dashboard select **Try a station comparison**. The panel opens on December 2009, the largest absolute difference for this pair. Both stations were sampled on 8 December. Vinnytsia recorded 9.6 and station 13 recorded 63.0. The second reading needs source verification. The app keeps it and shows how much it influences the mean.
 
 | Statistic | Vinnytsia minus station 13 |
 |---|---:|
@@ -26,7 +39,7 @@ Select **Try a station comparison**. The panel opens on December 2009, the large
 | Median of the same 147 differences | +0.3000 |
 | Mean excluding December 2009 for comparison only | +0.4454 |
 
-![Shared-month comparison and source record inspection](comparison.png)
+![Same-date comparison with the December 2009 observation selected](comparison.png)
 
 Use **Swap stations** to check the sign. Select another month to inspect dates and values. This is a descriptive comparison. It cannot establish the cause of a change or determine water safety.
 
@@ -57,16 +70,22 @@ Use plain numeric fields separated by commas or semicolons, a positive integer s
 From the project directory, install the requirements below and run `python -m pip install .`. The package contains code only. Pass the path to a semicolon-delimited CSV in the original format (all six indicator columns and DD.MM.YYYY dates).
 
 ```python
-from river_atlas import read_data, evaluate_year, compare_months
+from river_atlas import read_data, evaluate_year, compare_months, station_matches
 frame = read_data("PB_All_2000_2021.csv")
 predictions = evaluate_year(frame, "NO3", 2020)
 print(predictions.head())
-print(compare_months(frame, 14, 13, "O2"))
+print(station_matches(frame, 14, "O2", rank="dates")[:3])
+print(compare_months(frame, 14, 13, "O2", same_dates=True))
 ```
 
 Start a read-only local API with `python -m uvicorn api:app --host 127.0.0.1`. Visit [interactive documentation](http://127.0.0.1:8000/docs), [station list](http://127.0.0.1:8000/stations) or [station 14 summary](http://127.0.0.1:8000/stations/14/summary?indicator=O2&start=2015&end=2018). Missing units are returned as null. The API reads the bundled reference data only. [Compare stations 14 and 13](http://127.0.0.1:8000/stations/14/compare/13?indicator=O2) returns paired summaries. A missing overlap returns HTTP 404. Identical station IDs or reversed years return HTTP 422.
 
 See [data attribution](DATA.md) and [contribution guide](CONTRIBUTING.md).
+
+### Calendar endpoints
+
+- [Find candidates for station 14](http://127.0.0.1:8000/stations/14/matches?indicator=O2&rank=dates) returns counts for every other reference station, including zero overlaps. Rank by `months` (default) or `dates`. Ties use the other count and then ascending station ID.
+- [Compare exact dates](http://127.0.0.1:8000/stations/14/compare/13?indicator=O2&same_dates=true) filters dates before averaging within months. Omit `same_dates` for the original behavior. Both endpoints accept inclusive `start` and `end` years.
 
 ## Try these questions
 
@@ -126,6 +145,7 @@ For end-to-end checks, run the following commands.
 python -m pip install playwright
 python -m playwright install chromium
 python check_browser.py
+python check_calendar.py
 ```
 
 ## Project structure

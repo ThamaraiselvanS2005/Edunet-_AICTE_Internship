@@ -17,3 +17,4 @@ jobs:
       - run: python build.py
       - run: python -m playwright install --with-deps chromium
       - run: python check_browser.py
+      - run: python check_calendar.py

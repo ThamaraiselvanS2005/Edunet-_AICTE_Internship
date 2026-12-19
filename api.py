@@ -4,7 +4,7 @@ from typing import Literal
 from fastapi import FastAPI, HTTPException, Query
 from river_atlas import read_data
 
-app = FastAPI(title='River Atlas', version='0.4.0',
+app = FastAPI(title='River Atlas', version='0.5.0',
               description='Historical observations only. Units unconfirmed. No water safety classification.')
 
 
@@ -41,12 +41,28 @@ def summary(station: int, indicator: Literal['O2','NO3','NO2','SO4','PO4','CL'],
 def paired_summary(station: int, other: int,
                    indicator: Literal['O2','NO3','NO2','SO4','PO4','CL'],
                    start: int = Query(2000, ge=2000, le=2021),
-                   end: int = Query(2021, ge=2000, le=2021)):
+                   end: int = Query(2021, ge=2000, le=2021),
+                   same_dates: bool = False):
     """Subtract the second station from the first, weighting shared months equally."""
     from river_atlas import compare_months
     if station == other or start > end:
         raise HTTPException(422, 'Choose distinct stations and ordered years')
     try:
-        return compare_months(dataset(), station, other, indicator, start, end)
+        return compare_months(dataset(), station, other, indicator, start, end, same_dates=same_dates)
     except ValueError as exc:
         raise HTTPException(404, str(exc)) from exc
+
+
+@app.get('/stations/{station}/matches')
+def matches(station: int, indicator: Literal['O2','NO3','NO2','SO4','PO4','CL'],
+            start: int = Query(2000, ge=2000, le=2021),
+            end: int = Query(2021, ge=2000, le=2021),
+            rank: Literal['months','dates'] = 'months'):
+    """Rank candidate sites by valid months or exact sampling dates in common."""
+    from river_atlas import station_matches
+    if start > end:
+        raise HTTPException(422, 'Start must not exceed end')
+    try:
+        return station_matches(dataset(), station, indicator, start, end, rank=rank)
+    except KeyError as exc:
+        raise HTTPException(404, 'Unknown station') from exc

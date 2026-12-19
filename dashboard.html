@@ -7,18 +7,19 @@
       name="description"
       content="Follow 22 stations on Ukraine’s Southern Bug River, compare annual readings and examine prediction errors from 2016–2021."
     />
-    <title>River Atlas · Southern Bug field records</title>
+    <meta name="theme-color" content="#0b2e52" />
+    <title>River Atlas · Water quality explorer</title>
     <style>
       /*FONT*/
       :root {
-        --ink: #152f32;
-        --muted: #50666a;
-        --deep: #103c3c;
-        --line: #d6e0dc;
-        --accent: #006e64;
+        --ink: #102b46;
+        --muted: #49627a;
+        --deep: #0b3966;
+        --line: #d4e2ef;
+        --accent: #075fa8;
         --warm: #ae4b19;
-        --paper: #f7f8f4;
-        --mint: #c4f4cb;
+        --paper: #f4f8fc;
+        --sky: #a9e2ff;
         color: var(--ink);
         background: var(--paper);
         font:
@@ -58,7 +59,7 @@
       button,
       select {
         background: white;
-        border: 1px solid #bdceca;
+        border: 1px solid #bbcfe1;
         border-radius: 8px;
         font-size: 14px;
         font-weight: 650;
@@ -66,8 +67,8 @@
       }
       button:hover,
       select:hover {
-        border-color: #318b7c;
-        background: #eaf6ed;
+        border-color: #257aba;
+        background: #e8f5ff;
       }
       button:disabled {
         opacity: 0.5;
@@ -85,7 +86,7 @@
         display: block;
       }
       aside {
-        background: #0e3738;
+        background: #0b2e52;
         color: white;
         position: fixed;
         inset: 0 auto 0 0;
@@ -123,7 +124,7 @@
       }
       #stamp p,
       .railLabel {
-        color: #b2d2cc;
+        color: #b7d8f5;
         font-size: 13px;
       }
       .railLabel {
@@ -133,7 +134,7 @@
       }
       #rail {
         overflow: auto;
-        scrollbar-color: #508079 transparent;
+        scrollbar-color: #4477a5 transparent;
         scrollbar-width: thin;
         flex: 1;
         padding: 6px 10px;
@@ -143,7 +144,7 @@
         align-items: center;
         width: 100%;
         text-align: left;
-        color: #cde4df;
+        color: #cce5fa;
         background: none;
         border: 0;
         padding: 0 11px 0 0;
@@ -152,11 +153,11 @@
         font-size: 13px;
       }
       #rail button:hover {
-        background: #215251;
+        background: #154870;
       }
       #rail button[aria-pressed="true"] {
-        background: var(--mint);
-        color: #103738;
+        background: var(--sky);
+        color: #092e51;
         font-weight: 800;
       }
       #rail button:focus-visible {
@@ -170,7 +171,7 @@
         flex: none;
       }
       #rail button[aria-pressed="true"] svg {
-        color: #115a4f;
+        color: #0c528f;
       }
       #rail .node {
         display: grid;
@@ -180,7 +181,7 @@
       .asidefoot {
         padding: 14px 22px;
         font-size: 12px;
-        color: #bad3ce;
+        color: #b3cde6;
         border-top: 1px solid #ffffff26;
       }
       main {
@@ -209,7 +210,7 @@
       }
       #openImport {
         margin-left: auto;
-        border: 1px solid #bad0cb;
+        border: 1px solid #b9cfe3;
         border-radius: 8px;
         padding: 8px 13px;
         color: var(--deep);
@@ -339,7 +340,7 @@
         align-items: center;
         font-size: 14px;
         min-height: 46px;
-        background: #eef6f1;
+        background: #eaf5ff;
         padding: 10px 14px;
         border-radius: 8px;
       }
@@ -392,7 +393,7 @@
       th {
         position: sticky;
         top: 0;
-        background: #edf3f0;
+        background: #edf4fa;
         font-size: 13px;
       }
       th:first-child,
@@ -401,8 +402,8 @@
       }
       .best {
         font-weight: 800;
-        color: #06483d;
-        background: #dff4e5;
+        color: #0b4274;
+        background: #dcf0ff;
       }
       .best:before {
         content: "✓ ";
@@ -424,19 +425,19 @@
       #calendar span {
         border-radius: 4px;
         line-height: 26px;
-        background: #f1f4f3;
-        color: #536865;
+        background: #f1f6fc;
+        color: #486078;
       }
       #calendar .m1 {
-        background: #ceeade;
-        color: #1b504d;
+        background: #cde9fc;
+        color: #114a7c;
       }
       #calendar .m2 {
-        background: #78c2ae;
-        color: #0d3835;
+        background: #7acafa;
+        color: #0a345c;
       }
       #calendar .m3 {
-        background: #146d62;
+        background: #0464ac;
         color: white;
       }
       .action {
@@ -445,7 +446,7 @@
         border-color: var(--deep);
       }
       .action:hover {
-        background: #145653;
+        background: #104f8c;
       }
       #message {
         color: #963c17;
@@ -459,11 +460,11 @@
         padding: 26px;
       }
       dialog::backdrop {
-        background: #092a32a8;
+        background: #071c39ad;
       }
       #finding {
-        background: #e6f4ec;
-        color: #124e40;
+        background: #e2f2ff;
+        color: #08497e;
         padding: 16px;
         border-radius: 9px;
         margin: 16px 0;
@@ -740,15 +741,15 @@
         }
       }
       #study {
-        border-color: #9acabc;
-        background: #e8f5ea;
-        color: #105443;
+        border-color: #86c3ef;
+        background: #e3f3ff;
+        color: #0a4a87;
       }
       #study:hover {
-        background: #d4ebdb;
+        background: #d2eaff;
       }
       #paired {
-        border-top: 3px solid #187565;
+        border-top: 3px solid #0073bf;
         scroll-margin-top: 12px;
       }
       #paired h2 {
@@ -777,7 +778,7 @@
       }
       #gapDetail {
         padding: 16px;
-        background: #eef6f1;
+        background: #eaf5ff;
         border-radius: 8px;
         margin: 16px 0;
         overflow-wrap: anywhere;
@@ -786,7 +787,7 @@
         margin-bottom: 6px;
       }
       #gapDetail p {
-        color: #243f40;
+        color: #183956;
       }
       #gapDetail p + p {
         margin-top: 6px;
@@ -879,6 +880,266 @@
       #pairHint {
         margin-top: 10px;
       }
+      .finderBar,
+      #alignment,
+      #dateRow,
+      .finderKey,
+      .findControls {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+      }
+      .finderBar {
+        margin: 0 0 18px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      #alignment {
+        background: #e1f1ff;
+        padding: 14px 18px;
+        margin-bottom: 16px;
+        border-radius: 12px;
+      }
+      #alignment label {
+        margin: 0;
+        font: 600 14px Manrope;
+        text-transform: none;
+        letter-spacing: 0;
+        cursor: pointer;
+        color: var(--ink);
+      }
+      #alignment input {
+        accent-color: var(--accent);
+        width: 18px;
+        height: 18px;
+        margin: 0;
+      }
+      #basis {
+        font-size: 13px;
+        color: var(--deep);
+      }
+      #finder {
+        width: min(810px, 96vw);
+        max-width: 96vw;
+        max-height: 94dvh;
+        padding: 25px;
+        color: var(--ink);
+        background: var(--paper);
+      }
+      #finder[open] {
+        display: flex;
+        flex-direction: column;
+      }
+      #finder h2 {
+        font-size: clamp(20px, 3vw, 28px);
+        letter-spacing: -0.04em;
+      }
+      #finder p {
+        font-size: 14px;
+        margin: 10px 0;
+        line-height: 1.5;
+      }
+      #finder .line {
+        flex-wrap: nowrap;
+      }
+      .findControls label {
+        flex: 1;
+        min-width: 0;
+      }
+      .findControls input,
+      .findControls select {
+        display: block;
+        width: 100%;
+        border: 1px solid #9fb7cd;
+        border-radius: 8px;
+        padding: 9px;
+        background: white;
+        font: 600 14px Manrope;
+        color: var(--ink);
+        height: 42px;
+        margin-top: 5px;
+      }
+      #finder .finderKey {
+        gap: 6px;
+        font-size: 12px;
+      }
+      .finderKey i {
+        width: 11px;
+        height: 11px;
+        background: #63b8f2;
+        border-radius: 2px;
+      }
+      .finderKey i:nth-child(2) {
+        background: #0c4b8c;
+        margin-left: 10px;
+      }
+      .finderKey span {
+        margin-left: auto;
+      }
+      .findGrid {
+        display: grid;
+        grid-template-columns: minmax(135px, 1fr) 1.6fr 64px 56px 20px;
+        gap: 10px;
+        align-items: center;
+        width: 100%;
+        padding: 12px 8px;
+        text-align: right;
+        font-size: 14px;
+      }
+      .findGrid span:first-child {
+        text-align: left;
+        overflow-wrap: anywhere;
+      }
+      .axis {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+        padding-block: 6px;
+      }
+      #axisYears {
+        display: flex;
+        justify-content: space-between;
+      }
+      #matches {
+        overflow: auto;
+        min-height: 70px;
+        overscroll-behavior: contain;
+        border-block: 1px solid var(--line);
+      }
+      #matches button {
+        background: white;
+        border: 0;
+        border-radius: 0;
+        border-bottom: 1px solid var(--line);
+        white-space: normal;
+        height: auto;
+        min-height: 56px;
+        color: var(--deep);
+      }
+      #matches button:hover,
+      #matches button:focus-visible {
+        background: #d9efff;
+        outline-offset: -3px;
+      }
+      #matches button:disabled {
+        background: #edf2f7;
+        color: #52647b;
+        cursor: default;
+      }
+      #matches svg {
+        display: block;
+        width: 100%;
+        height: 20px;
+        background: #e9eff6;
+      }
+      #matches small {
+        display: block;
+        font: 500 12px Manrope;
+        text-transform: none;
+        letter-spacing: 0;
+        color: var(--muted);
+      }
+      #finder #findCount {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .switchPair {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 16px;
+        margin: 14px 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      #toggleDate {
+        background: #e1f2ff;
+        color: var(--deep);
+      }
+      #paired {
+        scroll-margin-top: 84px;
+      }
+      #paired .reportTools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      @media (max-width: 640px) {
+        #finder {
+          padding: 14px;
+        }
+        #finder p {
+          font-size: 13px;
+        }
+        .findGrid {
+          grid-template-columns: 1fr 54px 43px 16px;
+          gap: 4px;
+          padding: 8px;
+          font-size: 13px;
+        }
+        .findGrid svg {
+          grid-column: 1/-1;
+          grid-row: 2;
+          height: 10px !important;
+        }
+        .findGrid.axis #axisYears {
+          display: none;
+        }
+        .findGrid.axis {
+          font-size: 11px;
+        }
+        #finder .finderKey {
+          font-size: 11px;
+        }
+        .finderKey span {
+          display: none;
+        }
+        .findControls {
+          gap: 8px;
+        }
+        .findControls input,
+        .findControls select {
+          font-size: 13px;
+          padding: 4px;
+        }
+      }
+      @media (max-height: 520px) {
+        #finder[open] {
+          display: block;
+        }
+      }
+      @media print {
+        body.printPair {
+          display: block;
+          background: white;
+          color: #0a2a46;
+        }
+        body.printPair > :not(#printSheet) {
+          display: none !important;
+        }
+        #printSheet {
+          display: block !important;
+          font: 11pt/1.55 Manrope;
+        }
+        #printSheet h1 {
+          font-size: 24pt;
+          margin: 12pt 0;
+        }
+        #printSheet p {
+          margin: 10pt 0;
+        }
+        #printSheet table {
+          min-width: 0;
+          width: 100%;
+        }
+        #printSheet td,
+        #printSheet th {
+          padding: 9pt;
+          white-space: normal;
+        }
+      }
     </style>
   </head>
   <body>
@@ -887,7 +1148,7 @@
         <svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true">
           <path
             d="M1 28C2 10 34 23 34 3M1 20C5 7 23 17 24 2M10 30C16 17 31 29 35 15"
-            stroke="#baf6c6"
+            stroke="#a7e3ff"
             fill="none"
             stroke-width="3.3"
           /></svg
@@ -949,9 +1210,49 @@
             ><label>From<select id="from"></select></label><label>Through<select id="to"></select></label
             ><label class="grow">Compare with<select id="overlay"></select></label>
           </div>
-          <label id="matchRow" hidden
-            ><input type="checkbox" id="match" />Only months sampled at both stations</label
-          >
+          <div class="finderBar">
+            <button id="findPairs" aria-haspopup="dialog" class="action">Find matching stations →</button>
+            <span id="availability"></span>
+          </div>
+          <dialog id="finder" aria-labelledby="findTitle" aria-describedby="findScope">
+            <div class="line">
+              <div>
+                <div class="eyebrow">Sampling calendar</div>
+                <h2 id="findTitle">Which stations overlap?</h2>
+              </div>
+              <button id="doneFind">Close</button>
+            </div>
+            <p id="findScope"></p>
+            <div class="findControls">
+              <label
+                >Search stations<input
+                  id="searchSite"
+                  type="search"
+                  placeholder="Name or station ID"
+                  maxlength="80"
+              /></label>
+              <label
+                >Match by<select id="rank">
+                  <option value="months">Shared months</option>
+                  <option value="dates">Same dates</option>
+                </select></label
+              >
+            </div>
+            <p class="finderKey"><i></i>Month only <i></i>Same date <span>Blank = no overlap</span></p>
+            <div class="findGrid axis" aria-hidden="true">
+              <span>Station</span><span id="axisYears"></span><span>Months</span><span>Dates</span
+              ><span></span>
+            </div>
+            <div id="matches"></div>
+            <p id="findCount" role="status"></p>
+          </dialog>
+          <div id="alignment" hidden>
+            <label id="matchRow"
+              ><input type="checkbox" id="match" />Only months sampled at both stations</label
+            >
+            <label id="dateRow"><input type="checkbox" id="exact" />Same dates only</label>
+            <span id="basis" role="status"></span>
+          </div>
           <section class="panel">
             <div class="line">
               <h2 id="title"></h2>
@@ -970,12 +1271,15 @@
           <section class="panel" hidden id="paired" aria-labelledby="pairTitle">
             <div class="line">
               <div>
-                <div class="eyebrow">Shared months · Equal weight</div>
-                <h2 id="pairTitle">How do the readings differ?</h2>
+                <div class="eyebrow" id="pairMethod">Shared months · Equal weight</div>
+                <h2 id="pairTitle" tabindex="-1">How do the readings differ?</h2>
               </div>
-              <button id="swap">Swap stations ⇄</button>
+              <div class="reportTools">
+                <button id="swap">Swap stations ⇄</button> <button id="printPair">Print summary</button>
+              </div>
             </div>
             <p id="pairHint"></p>
+            <div class="switchPair"><button id="toggleDate"></button><span id="impact"></span></div>
             <div id="pairContent">
               <div class="pairStats" id="pairStats"></div>
               <div class="line">
@@ -1095,6 +1399,20 @@
             </p>
           </section>
           <section class="panel">
+            <h2>Comparing stations</h2>
+            <p>
+              Use Find matching stations to see which sites recorded the selected indicator in your date
+              range. A shared month needs a reading at each station, possibly on different days. Same dates
+              only requires both stations to have a value on the same calendar day. It cannot establish that
+              samples were taken at the same time.
+            </p>
+            <p>
+              Each annual point averages the available values for that year. The monthly comparison gives
+              every shared month equal weight. Print summary captures that monthly comparison for paper or
+              PDF.
+            </p>
+          </section>
+          <section class="panel">
             <h2>Source &amp; credits</h2>
             <p>
               Vitalii Mokin,
@@ -1111,12 +1429,13 @@
           </section>
         </section>
         <footer>
-          River Atlas · Thamaraiselvan &nbsp; / &nbsp; Reference data by Vitalii Mokin ·
+          River Atlas v0.5.0 · Thamaraiselvan &nbsp; / &nbsp; Reference data by Vitalii Mokin ·
           <a href="https://creativecommons.org/licenses/by-nd/4.0/">CC BY-ND 4.0</a>
           <p>Educational analysis only. These readings cannot establish drinking-water safety.</p>
         </footer>
       </article>
     </main>
+    <section id="printSheet" hidden></section>
     <script>
       const estimates = /*ESTIMATES*/;
       const $ = (id) => document.getElementById(id);
@@ -1232,6 +1551,8 @@
           ["id", "date", ...codes],
           [1, "2023-01-01", 9, 2, 0.1, 40, 0.2, 20],
           [1, "2024-01-01", 8, 3, 0.2, 39, 0.3, 21],
+          [2, "2023-01-01", 7, 1, 0.1, 35, 0.2, 17],
+          [2, "2024-01-15", 9, 2, 0.2, 36, 0.3, 19],
         ]);
       $("pick").onclick = () => $("file").click();
       $("file").onchange = async (e) => {
@@ -1277,11 +1598,11 @@
           width +
           " " +
           height +
-          '" font-size="11" fill="#506b77">';
+          '" font-size="11" fill="#46617a">';
         for (let j = 0; j <= 4; j++) {
           const v = (peak * j) / 4;
           html +=
-            '<path stroke="#dfebed" d="M' +
+            '<path stroke="#dce9f4" d="M' +
             left +
             " " +
             y(v) +
@@ -1301,7 +1622,7 @@
             html += '<text x="' + x(i) + '" y="245" text-anchor="middle">' + yr + "</text>";
         });
         for (const k of [1, 2]) {
-          const color = k === 1 ? "#04786d" : "#b25318";
+          const color = k === 1 ? "#006bbc" : "#b25318";
           let path = "",
             dots = "",
             move = true;
@@ -1340,7 +1661,7 @@
 
         $("chart").innerHTML =
           html +
-          '<line id="guide" stroke="#627e78" stroke-dasharray="3 4" y1="12" y2="223"/><g id="markers"></g></svg>';
+          '<line id="guide" stroke="#4e6880" stroke-dasharray="3 4" y1="12" y2="223"/><g id="markers"></g></svg>';
         const svg = $("chart").firstElementChild;
         function inspect() {
           const i = +$("cursor").value,
@@ -1356,7 +1677,7 @@
                 '" cy="' +
                 y(r[k]) +
                 '" r="6" stroke="white" stroke-width="2" fill="' +
-                (k === 1 ? "#006e64" : "#ae4b19") +
+                (k === 1 ? "#075fa8" : "#ae4b19") +
                 '"/>',
             )
             .join("");
@@ -1457,6 +1778,10 @@
       function activate(data) {
         samples = data;
         custom = data !== sourceRows;
+        $("exact").checked = false;
+        $("searchSite").value = "";
+        $("matches").replaceChildren();
+        $("printSheet").replaceChildren();
         $("match").checked = false;
         ids = distinct(data.map((r) => r[0]));
         if (!custom) ids.sort((a, b) => km.get(b) - km.get(a));
@@ -1520,6 +1845,7 @@
         station();
       }
       $("example").onclick = () => {
+        $("exact").checked = false;
         $("site").value = "14";
         $("metric").value = "0";
         station();
@@ -1570,6 +1896,109 @@
         view("explore");
         update();
       }
+      // Each valid date belongs to exactly one station row. Keep the two
+      // overlap measures separate, including for locally imported files.
+      let coverage = [];
+      function rankStations(rows, site, k) {
+        const dates = new Map(ids.map(id => [id, new Set()]));
+        for (const row of rows) if (row[k + 2] != null) dates.get(row[0]).add(row[1]);
+        const own = dates.get(site);
+        const months = new Set([...own].map(d => d.slice(0, 7)));
+        return ids.filter(id => id !== site).map(id => {
+          const cells = new Map();
+          let count = 0;
+          for (const date of dates.get(id)) {
+            const m = date.slice(0, 7);
+            if (!months.has(m)) continue;
+            if (own.has(date)) {
+              count++;
+              cells.set(m, 2);
+            } else if (!cells.has(m)) cells.set(m, 1);
+          }
+          return {id, dates: count, months: cells.size, cells};
+        });
+      }
+      function showMatches() {
+        const term = $("searchSite").value.trim().toLowerCase();
+        const byDate = $("rank").value === "dates";
+        const start = +$("from").value, end = +$("to").value;
+        const list = coverage.filter(r => label(r.id).toLowerCase().includes(term) ||
+          String(r.id).includes(term)).sort((a,b) =>
+            (byDate ? b.dates - a.dates : b.months - a.months) ||
+            b.months - a.months || b.dates - a.dates || a.id - b.id);
+        const span = (end - start + 1) * 12;
+        $("axisYears").innerHTML = "<span>"+start+"</span>" + (end === start ? "" : "<span>"+end+"</span>");
+        $("matches").replaceChildren();
+        $("matches").scrollTop = 0;
+        for (const r of list) {
+          const button = document.createElement("button");
+          button.className = "findGrid";
+          button.disabled = !(byDate ? r.dates : r.months);
+          const paths = ["", "", ""];
+          for (const [m, state] of r.cells) {
+            const x = (year(m) - start) * 12 + Number(m.slice(5)) - 1;
+            paths[state] += "M"+x+" 0h1v1h-1Z";
+          }
+          const name = label(r.id);
+          button.innerHTML = "<span>"+name+(custom ? "" : "<small>Station "+r.id+"</small>")+"</span>" +
+            '<svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 '+span+' 1"><path fill="#63b8f2" d="'+paths[1]+'"/><path fill="#0c4b8c" d="'+paths[2]+'"/></svg>' +
+            "<span>"+r.months+"</span><span>"+r.dates+"</span><span>"+(button.disabled ? "–" : "→")+"</span>";
+          button.setAttribute("aria-label", name + (custom ? "" : ", station " + r.id) + ", " +
+            r.months + " shared months, " + r.dates + " shared dates");
+          button.onclick = () => {
+            $("overlay").value = r.id;
+            $("match").checked = true;
+            $("exact").checked = byDate;
+            $("finder").close();
+            update();
+            $("pairTitle").focus({preventScroll:true});
+            $("paired").scrollIntoView({block:"start"});
+          };
+          $("matches").append(button);
+        }
+        $("findCount").textContent = !list.length ? "No results. Try another name or ID." :
+          list.filter(r => r[$("rank").value]).length + " of " + list.length +
+          " stations overlap by " + (byDate ? "date" : "month") + ". Select a row to compare.";
+      }
+      $("findPairs").onclick = () => {
+        $("searchSite").value = "";
+        $("rank").value = $("exact").checked ? "dates" : "months";
+        $("findScope").textContent = label(+$("site").value) + " · " + names[+$("metric").value] +
+          " · " + $("from").value + "–" + $("to").value + ". Only recorded values count.";
+        showMatches();
+        $("finder").showModal();
+        $("searchSite").focus();
+      };
+      $("finder").onclose = () => {
+        $("matches").replaceChildren();
+        $("searchSite").value = "";
+      };
+      $("doneFind").onclick = () => $("finder").close();
+      $("searchSite").oninput = showMatches;
+      $("rank").onchange = showMatches;
+      $("exact").onchange = update;
+      function pairReport(pairs, mean, median, largest, remaining, k) {
+        const leftName = primary + (custom ? "" : " (#" + $("site").value + ")");
+        const rightName = secondary + (custom ? "" : " (#" + $("overlay").value + ")");
+        const period = $("from").value + "–" + $("to").value;
+        const method = $("exact").checked ? "Same dates only" : "All readings in shared months";
+        const counts = ["a","b"].map(key => pairs.reduce((n,p) => n+p[key].length,0));
+        const means = ["x","y"].map(key => fmt(avg(pairs.map(p => p[key]))));
+        $("printPair").onclick = () => {
+          $("printSheet").innerHTML = '<b>RIVER ATLAS &nbsp; / &nbsp; COMPARISON &nbsp; · &nbsp; v0.5.0</b>' +
+            "<h1>" + names[k] + " · " + period + "</h1><p>" + leftName + " minus " + rightName + "</p>" +
+            "<p>" + method + " · " + pairs.length + " shared months. Each station contributes one average per month. Every paired month has equal weight.</p>" +
+            columns(["Station","Readings","Mean of monthly means"],[[leftName,counts[0],means[0]],[rightName,counts[1],means[1]]]) +
+            "<p><b>Mean difference " + signed(mean) + " &nbsp; / &nbsp; Median " + signed(median) + "</b></p>" +
+            "<p>Largest absolute gap · " + monthName(largest.m) + " (" + signed(largest.gap) + "). " +
+            (remaining == null ? "Only one month overlaps." : "Without that month, the mean difference would be " + signed(remaining) + ".") + "</p><hr><p>" +
+            (custom ? "Source · Local CSV. Check measurement units before comparing stations." :
+            "Source · Vitalii Mokin, Southern Bug River, CC BY-ND 4.0. Units unconfirmed. The 2021 record ends in April.") +
+            " Differences describe the sampled period only. No water safety assessment.</p>";
+          document.body.classList.add("printPair");
+          try { window.print(); } finally { document.body.classList.remove("printPair"); $("printSheet").replaceChildren(); }
+        };
+      }
       function groupByMonth(rows, k) {
         const groups = new Map();
         for (const r of rows) {
@@ -1602,14 +2031,31 @@
         $("inspect").onchange = null;
         $("gapChart").replaceChildren();
         $("extreme").onclick = null;
+        $("printPair").hidden = !common.length;
+        $("printPair").onclick = null;
+        $("commonOnly").hidden = $("exact").checked;
         if (block.hidden) return;
+        const same = $("exact").checked;
+        $("pairMethod").textContent = (same ? "Same dates" : "Shared months") + " · Equal month weight";
+        $("toggleDate").textContent = same ? "Use all shared months" : "Use same dates only";
+        $("toggleDate").onclick = () => {
+          $("exact").checked = !same;
+          update();
+          $("paired").scrollIntoView({block:"start"});
+        };
+        $("impact").textContent = $("basis").textContent;
+        if ($("exact").checked && !common.length) {
+          $("pairHint").textContent = "No readings on the same date. Turn off Same dates only to compare shared months.";
+          return;
+        }
         $("pairHint").textContent = common.length
           ? names[k] +
             " at " +
             primary +
             " minus " +
             secondary +
-            ". We average the readings at each station within each shared month, then give each month one vote. The annual chart above counts each reading separately."
+            ($("exact").checked ? ". Only dates with readings at both stations count. We average within each month, then weight each month equally." :
+              ". We average the readings at each station within each shared month, then give each month one vote. The annual chart above counts each reading separately.")
           : "The stations share no months with valid " +
             names[k].toLowerCase() +
             " readings in this period. Choose a wider range or another station.";
@@ -1629,6 +2075,7 @@
         const mean = avg(ordered);
         const largest = pairs.reduce((best, p) => (Math.abs(best.gap) >= Math.abs(p.gap) ? best : p));
         const remaining = avg(pairs.filter((p) => p !== largest).map((p) => p.gap));
+        pairReport(pairs, mean, center, largest, remaining, k);
         $("pairStats").innerHTML = [
           ["Shared months", n],
           ["Mean difference", signed(mean)],
@@ -1645,7 +2092,8 @@
               signed(mean) +
               " to " +
               signed(remaining) +
-              ". All observations remain in the analysis. Different sampling days can affect this comparison.";
+              ($("exact").checked ? ". The full result includes every matched date." :
+                ". The full result includes all shared months. Different sampling days can affect this comparison.");
         $("commonOnly").textContent = $("match").checked
           ? "Show all months above"
           : "Show only shared months above";
@@ -1661,7 +2109,7 @@
           span = index(pairs.at(-1).m) - first;
         const x = (m) => (span ? 36 + (828 * (index(m) - first)) / span : 450);
         let svg =
-          '<svg viewBox="0 0 900 197" role="img" aria-label="Monthly differences by date, available in the table below"><path stroke="#9fb7af" d="M28 82H872"/><text x="5" y="87" fill="#486261" font-size="16">0</text>';
+          '<svg viewBox="0 0 900 197" role="img" aria-label="Monthly differences by date, available in the table below"><path stroke="#9cb8d3" d="M28 82H872"/><text x="5" y="87" fill="#435e77" font-size="16">0</text>';
         const bar = Math.max(0.45, Math.min(12, 620 / (span + 1)));
         for (const p of pairs) {
           const y = 82 - 72 * (p.gap / scale);
@@ -1671,7 +2119,7 @@
             " 82V" +
             y +
             '" stroke="' +
-            (p.gap > 0 ? "#006c62" : "#b34917") +
+            (p.gap > 0 ? "#0767ae" : "#b34917") +
             '" stroke-width="' +
             bar +
             '"><title>' +
@@ -1686,7 +2134,7 @@
           const idx = first + Math.round((span * i) / tickCount),
             tickX = span ? 36 + (828 * (idx - first)) / span : 450;
           svg +=
-            '<text text-anchor="middle" fill="#486261" x="' +
+            '<text text-anchor="middle" fill="#435e77" x="' +
             tickX +
             '" y="189" font-size="16">' +
             (span < 12 ? String(idx - 1 - Math.floor((idx - 1) / 12) * 12 + 1).padStart(2, "0") + "/" : "") +
@@ -1713,11 +2161,11 @@
           $("gapPointer").innerHTML =
             '<path d="M' +
             cx +
-            ' 6V158" stroke="#183c37" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="' +
+            ' 6V158" stroke="#102e51" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="' +
             cx +
             '" cy="' +
             (82 - 72 * (p.gap / scale)) +
-            '" r="6" fill="#183c37" stroke="white" stroke-width="2"/>';
+            '" r="6" fill="#102e51" stroke="white" stroke-width="2"/>';
           const readings = (site, rows, value) =>
             rows.length === 1
               ? "<p><b>" + site + " · " + fmt(value) + "</b> &nbsp; " + rows[0][0] + "</p>"
@@ -1761,6 +2209,8 @@
         $("paired").scrollIntoView();
       };
       $("swap").onclick = () => {
+        const keepExact = $("exact").checked;
+        const keepMetric = $("metric").value;
         const previous = $("site").value,
           other = $("overlay").value,
           lo = $("from").value,
@@ -1768,6 +2218,8 @@
         $("site").value = other;
         station();
         $("overlay").value = previous;
+        $("exact").checked = keepExact;
+        $("metric").value = keepMetric;
         for (const [id, v] of [
           ["from", lo],
           ["to", hi],
@@ -1792,11 +2244,31 @@
         let local = rows.filter((r) => r[0] === s),
           other = rows.filter((r) => r[0] === +mode);
         const paired = mode !== "none" && mode !== "forest";
-        $("matchRow").hidden = !paired;
+        coverage = rankStations(rows, s, k);
+        const available = coverage.filter(r => r.months).length;
+        $("findPairs").disabled = !coverage.length;
+        $("availability").textContent = !coverage.length ? "Add another station to compare." :
+          available ? available + (available === 1 ? " station shares" : " stations share") + " sampling months" :
+          "No shared months. Try another period or indicator.";
+        $("alignment").hidden = !paired;
+        if (!paired) $("exact").checked = false;
+        const exact = paired && $("exact").checked;
+        $("match").disabled = exact;
+        if (exact) $("match").checked = true;
+        const hit = coverage.find(r => r.id === +mode);
+        if (exact) {
+          const leftDates = new Set(local.filter(r => r[k+2] != null).map(r => r[1]));
+          other = other.filter(r => leftDates.has(r[1]) && r[k+2] != null);
+          const rightDates = new Set(other.map(r => r[1]));
+          local = local.filter(r => rightDates.has(r[1]));
+        }
         const monthSet = (list) => new Set(list.filter((r) => r[k + 2] != null).map((r) => r[1].slice(0, 7)));
         const aMonths = monthSet(local),
           bMonths = monthSet(other);
         const common = [...aMonths].filter((m) => bMonths.has(m));
+        $("basis").textContent = !paired ? "" : exact ?
+          hit.dates + " matching dates across " + common.length + " of " + hit.months + " shared months" :
+          hit.months + " shared months · " + hit.dates + " matching dates";
         const matched = paired && $("match").checked;
         if (matched) {
           local = local.filter((r) => bMonths.has(r[1].slice(0, 7)) && aMonths.has(r[1].slice(0, 7)));
@@ -1880,10 +2352,10 @@
             " · " +
             common.length +
             " shared calendar months. " +
-            (matched
+            (exact ? "Only readings on matching dates are included. " : matched
               ? "Only readings in these months are included. "
               : "All available months are included. ") +
-            (common.length ? "Sample counts can differ. " : "Try a wider period or another station. ") +
+            (exact ? "" : common.length ? "Sample counts can differ. " : "Try a wider period or another station. ") +
             "Summary values are for " +
             primary +
             ".";

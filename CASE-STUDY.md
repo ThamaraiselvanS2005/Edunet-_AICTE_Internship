@@ -29,6 +29,25 @@ For each shared year-month, average the available readings separately at the two
 
 The arithmetic mean difference is +0.0791 and the median difference is +0.3000. On 8 December 2009, both sites were sampled and the readings differed by −53.4. Removing that one month for a sensitivity check changes the mean to +0.4454. This does not show the reading was wrong. We retained it and made the observation accessible in one click. See [NIST guidance on investigating unusual observations](https://itl.nist.gov/div898/handbook/eda/section3/eda35h.htm).
 
+## Version 0.5 · What changes when the dates match?
+
+The original selector asked readers to choose a second station before knowing whether any observations overlapped. The finder shows the sampling calendar before the choice. Stations with no usable overlap stay visible so readers can see why they cannot be selected. The counts remain readable without interpreting colors.
+
+The two filters answer different questions. The first uses every valid observation in a month shared by both sites. The second discards dates without a counterpart and recalculates the monthly means. A month can survive this filter but contribute fewer readings.
+
+| Dissolved oxygen at stations 14 and 13 | Shared months | Same dates only |
+| --- | ---: | ---: |
+| Station 14 readings | 150 | 141 |
+| Station 13 readings | 149 | 141 |
+| Months compared | 147 | 139 |
+| Mean difference | +0.0791 | +0.0964 |
+| Median difference | +0.3000 | +0.3000 |
+| Mean without December 2009 | +0.4454 | +0.4840 |
+
+Here the extreme observation matters more to the mean than changing the calendar rule. Both stations were sampled on 8 December 2009, so stricter matching retains that observation. Neither filter resolves whether the source value is correct.
+
+A useful usability test is to ask a reader why 141 shared dates produce 139 monthly differences. Watch whether they can find the original readings without prompting. This is a proposed test, not a reported user study.
+
 ### Limitations
 
 The comparison describes these sampled months only. It does not adjust for station placement, time of day, collection technique, weather, flow or serial dependence. No hypothesis test is implied. The source file has no confirmed measurement units. Even a pair sampled on the same date may represent different conditions.
