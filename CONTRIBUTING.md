@@ -49,3 +49,11 @@ Commit the generated `index.html` with its source when it changes. Preserve both
 ## Submit for review
 
 Open a focused pull request against `main`. Explain what a user can now do, include a regression test for changed behavior, and list any checks you skipped. See [validation notes](VALIDATION.md). Submit only work you can share under the [project terms](README.md#license-and-reuse). Discuss the result and the evidence respectfully. Give contributors credit and keep personal information private.
+
+## Help without writing code
+
+Try [the five-minute comparison](USABILITY.md). A useful report explains the first step where the result differed from your expectation. Search existing issues before filing another. You can also test with keyboard navigation or a screen reader and describe which labels were unclear.
+
+## Browser checks
+
+Install the browsers with `python -m playwright install --with-deps chromium firefox webkit`. Set the BROWSER environment variable to chromium, firefox or webkit before running `python check_browser.py` and `python check_access.py`. To include automated accessibility rules, install axe-core using `npm install --no-save --ignore-scripts --package-lock=false axe-core@4.14.1` in a temporary directory and set AXE_PATH to the absolute path of node_modules/axe-core/axe.min.js. The library is used only during testing.

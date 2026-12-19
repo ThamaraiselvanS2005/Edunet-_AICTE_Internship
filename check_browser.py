@@ -4,7 +4,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(executable_path=os.getenv('CHROME_PATH'))
+    engine = os.getenv("BROWSER", "chromium")
+    browser = pw[engine].launch(executable_path=os.getenv("CHROME_PATH") if engine == "chromium" else None)
     page = browser.new_page()
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
@@ -147,7 +148,7 @@ with sync_playwright() as pw:
     assert 'No results' in page.inner_text('#findCount')
     page.fill('#searchSite','13')
     assert page.locator('#matches button').count() == 1
-    assert '141 shared dates' in page.locator('#matches button').get_attribute('aria-label')
+    assert page.get_by_role("button", name="141 shared dates").count() == 1
     page.click('#matches button')
     assert page.is_checked('#exact') and page.is_disabled('#match')
     assert '141 matching dates across 139 of 147' in page.inner_text('#basis')

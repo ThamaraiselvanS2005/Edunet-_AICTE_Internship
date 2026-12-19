@@ -75,7 +75,8 @@
         cursor: default;
       }
       :focus-visible {
-        outline: 3px solid #d87525;
+        outline: 3px solid #0a508d;
+        box-shadow: 0 0 0 3px white;
         outline-offset: 2px;
       }
       a {
@@ -161,6 +162,8 @@
         font-weight: 800;
       }
       #rail button:focus-visible {
+        outline-color: white;
+        box-shadow: inset 0 0 0 6px #00354a;
         outline-offset: -3px;
       }
       #rail span {
@@ -1140,9 +1143,36 @@
           white-space: normal;
         }
       }
+      .skip {
+        position: fixed;
+        top: 8px;
+        left: 8px;
+        z-index: 500;
+        padding: 12px 18px;
+        background: white;
+        color: #00354a;
+        border-radius: 6px;
+        transform: translateY(-160%);
+      }
+      .skip:focus { transform: none; }
+      .srOnly {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .scroll:focus-visible { outline-offset: -3px; }
+      @media (forced-colors: active) {
+        :focus-visible, #rail button:focus-visible { outline-color: Highlight; }
+        #rail button[aria-pressed="true"], nav button[aria-pressed="true"] { border: 2px solid Highlight; }
+      }
+      @media print { .skip {display:none} }
     </style>
   </head>
   <body>
+    <a class="skip" href="#dashboard">Skip to dashboard</a>
     <aside>
       <div class="brand">
         <svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true">
@@ -1159,10 +1189,10 @@
         <p id="scope"></p>
       </div>
       <div class="railLabel"><span id="direction">Upstream ↓</span><span id="distance">River km</span></div>
-      <div id="rail" aria-label="Stations"></div>
+      <div id="rail" role="group" aria-label="Stations"></div>
       <div class="asidefoot" id="railNote">River order · Spacing is schematic</div>
     </aside>
-    <main>
+    <main id="dashboard" tabindex="-1">
       <div class="mobile brand">River Atlas</div>
       <nav aria-label="Views">
         <button id="explore" aria-pressed="true">Stations</button
@@ -1198,7 +1228,7 @@
           <div class="line">
             <div>
               <div class="eyebrow" id="loc"></div>
-              <h1 id="place"></h1>
+              <h1 id="place" tabindex="-1"></h1>
               <p id="context"></p>
             </div>
             <div class="tools">
@@ -1265,7 +1295,7 @@
             <p id="annotation"></p>
             <details>
               <summary>Annual values and sample counts</summary>
-              <div class="scroll" id="annual"></div>
+              <div class="scroll" id="annual" role="region" tabindex="0" aria-label="Annual values"></div>
             </details>
           </section>
           <section class="panel" hidden id="paired" aria-labelledby="pairTitle">
@@ -1286,7 +1316,7 @@
                 <h3 id="gapTitle">Monthly differences</h3>
                 <label>Inspect month<select id="inspect"></select></label>
               </div>
-              <div id="gapChart" tabindex="0" role="region" aria-label="Scrollable monthly differences"></div>
+              <div id="gapChart" tabindex="0" role="region" aria-label="Monthly differences" aria-describedby="gapCaption"></div>
               <p class="hint" id="gapCaption"></p>
               <div id="gapDetail" aria-live="polite"></div>
               <div class="line">
@@ -1296,7 +1326,7 @@
               <p class="hint" id="sensitivity"></p>
               <details>
                 <summary>Compare all shared months</summary>
-                <div class="scroll" id="pairTable"></div>
+                <div class="scroll" id="pairTable" role="region" tabindex="0" aria-label="Shared month comparisons"></div>
               </details>
             </div>
           </section>
@@ -1313,9 +1343,9 @@
             <details id="records">
               <summary>Inspect individual readings</summary>
               <p id="recordNote"></p>
-              <div id="rows" class="scroll"></div>
+              <div id="rows" role="region" tabindex="0" aria-label="Individual readings" class="scroll"></div>
               <div id="pager" hidden>
-                <button id="prevPage">Previous</button><span id="pageCount"></span
+                <button id="prevPage">Previous</button><span id="pageCount" role="status"></span
                 ><button id="nextPage">Next</button>
               </div>
             </details>
@@ -1345,7 +1375,7 @@
           <div class="panel">
             <h2>Mean absolute error</h2>
             <p id="finding"></p>
-            <div class="scroll" id="results"></div>
+            <div class="scroll" id="results" role="region" tabindex="0" aria-label="Model errors"></div>
             <p id="weightNote"></p>
           </div>
           <div class="panel">
@@ -1429,9 +1459,11 @@
           </section>
         </section>
         <footer>
-          River Atlas v0.5.1 · Thamaraiselvan &nbsp; / &nbsp; Reference data by Vitalii Mokin ·
+          River Atlas v0.6.0 · Thamaraiselvan &nbsp; / &nbsp; Reference data by Vitalii Mokin ·
           <a href="https://creativecommons.org/licenses/by-nd/4.0/">CC BY-ND 4.0</a>
           <p>Educational analysis only. These readings cannot establish drinking-water safety.</p>
+          <p><a href="https://github.com/ThamaraiselvanS2005/river-atlas/blob/main/USABILITY.md" referrerpolicy="no-referrer">Try a five-minute usability test</a>
+            &nbsp; · &nbsp; <a href="https://github.com/ThamaraiselvanS2005/river-atlas/issues/new?template=feedback.md" referrerpolicy="no-referrer">Share feedback on GitHub</a></p>
         </footer>
       </article>
     </main>
@@ -1749,7 +1781,7 @@
       const label = (s) => (custom ? "Station " + s : places[s]);
       const labels = ["Oxygen dissolved in water", "Nitrate", "Nitrite", "Sulfate", "Phosphate", "Chloride"];
       $("dictionary").innerHTML =
-        '<div class="scroll">' +
+        '<div class="scroll" role="region" tabindex="0" aria-label="Indicator fields">' +
         columns(
           ["Indicator", "Field", "Missing readings"],
           labels.map((v, i) => [v, codes[i], sourceRows.filter((r) => r[i + 2] == null).length]),
@@ -1852,6 +1884,7 @@
         $("overlay").value = "13";
         $("match").checked = true;
         update();
+        $("place").focus({preventScroll:true});
         window.scrollTo(0, 0);
       };
       function station() {
@@ -1942,9 +1975,9 @@
           const name = label(r.id);
           button.innerHTML = "<span>"+name+(custom ? "" : "<small>Station "+r.id+"</small>")+"</span>" +
             '<svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 '+span+' 1"><path fill="#51d3ee" d="'+paths[1]+'"/><path fill="#00628e" d="'+paths[2]+'"/></svg>' +
-            "<span>"+r.months+"</span><span>"+r.dates+"</span><span>"+(button.disabled ? "–" : "→")+"</span>";
-          button.setAttribute("aria-label", name + (custom ? "" : ", station " + r.id) + ", " +
-            r.months + " shared months, " + r.dates + " shared dates");
+            '<span>'+r.months+'<span class="srOnly"> shared months</span></span>' +
+            '<span>'+r.dates+'<span class="srOnly"> shared dates</span></span>' +
+            '<span aria-hidden="true">'+(button.disabled ? "–" : "→")+'</span>';
           button.onclick = () => {
             $("overlay").value = r.id;
             $("match").checked = true;
@@ -1985,7 +2018,7 @@
         const counts = ["a","b"].map(key => pairs.reduce((n,p) => n+p[key].length,0));
         const means = ["x","y"].map(key => fmt(avg(pairs.map(p => p[key]))));
         $("printPair").onclick = () => {
-          $("printSheet").innerHTML = '<b>RIVER ATLAS &nbsp; / &nbsp; COMPARISON &nbsp; · &nbsp; v0.5.1</b>' +
+          $("printSheet").innerHTML = '<b>RIVER ATLAS &nbsp; / &nbsp; COMPARISON &nbsp; · &nbsp; v0.6.0</b>' +
             "<h1>" + names[k] + " · " + period + "</h1><p>" + leftName + " minus " + rightName + "</p>" +
             "<p>" + method + " · " + pairs.length + " shared months. Each station contributes one average per month. Every paired month has equal weight.</p>" +
             columns(["Station","Readings","Mean of monthly means"],[[leftName,counts[0],means[0]],[rightName,counts[1],means[1]]]) +
@@ -2029,6 +2062,7 @@
         $("gapCaption").textContent = "";
         $("inspect").replaceChildren();
         $("inspect").onchange = null;
+        $("gapChart").onkeydown = null;
         $("gapChart").replaceChildren();
         $("extreme").onclick = null;
         $("printPair").hidden = !common.length;
@@ -2149,7 +2183,7 @@
           monthName(pairs.at(-1).m) +
           ". Bars above zero mean " +
           primary +
-          " was higher. Missing months and ties have no bar. Select a bar or use the month list." +
+          " was higher. Missing months and ties have no bar. Select a bar or use the month list. On the chart, use ← and → for adjacent readings, Home and End for the first and last." +
           ($("gapChart").scrollWidth > $("gapChart").clientWidth
             ? " Swipe the chart to see more dates."
             : "");
@@ -2186,6 +2220,14 @@
             readings(secondary, p.b, p.y);
         }
         select.onchange = () => show(pairs[select.selectedIndex]);
+        $("gapChart").onkeydown = (event) => {
+          if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+          const i = select.selectedIndex;
+          const next = {ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: pairs.length - 1};
+          if (!Object.hasOwn(next, event.key)) return;
+          event.preventDefault();
+          show(pairs[Math.max(0, Math.min(next[event.key], pairs.length - 1))]);
+        };
         $("extreme").onclick = () => show(largest);
         const chart = $("gapChart").firstElementChild;
         chart.onclick = (e) => {
@@ -2206,6 +2248,7 @@
 
       $("study").onclick = () => {
         $("example").click();
+        $("pairTitle").focus({preventScroll:true});
         $("paired").scrollIntoView();
       };
       $("swap").onclick = () => {
@@ -2436,10 +2479,12 @@
           $("prevPage").onclick = () => {
             offset -= 50;
             page();
+            if ($("prevPage").disabled) $("nextPage").focus({preventScroll:true});
           };
           $("nextPage").onclick = () => {
             offset += 50;
             page();
+            if ($("nextPage").disabled) $("prevPage").focus({preventScroll:true});
           };
           page();
         }

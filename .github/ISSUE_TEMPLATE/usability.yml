@@ -1,0 +1,40 @@
+name: Share a usability observation
+description: Tell us what happened during the five-minute River Atlas walkthrough.
+title: "[Usability] "
+body:
+  - type: markdown
+    attributes:
+      value: "This is public. Use only the built-in dataset. Omit personal details and private records. [Open the walkthrough](https://github.com/ThamaraiselvanS2005/river-atlas/blob/main/USABILITY.md)."
+  - type: dropdown
+    id: task
+    attributes:
+      label: Which task did you try?
+      options:
+        - Find a station
+        - Understand months and dates
+        - Inspect a difference or print
+        - Another task
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: How did it go?
+      options:
+        - Finished independently
+        - Finished with help
+        - Could not finish
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: What did you expect and what happened?
+      description: Include the first confusing step or a detail that made the task easy.
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Browser and input method (optional)
+      placeholder: Firefox with keyboard

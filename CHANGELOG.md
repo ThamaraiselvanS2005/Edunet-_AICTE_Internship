@@ -1,3 +1,11 @@
+# River Atlas 0.6.0 · 19 December 2026
+
+- Skip the station list, inspect monthly gaps with arrow keys, and jump to the first or last shared month with Home or End.
+- Keep keyboard focus visible after switching from the example, selecting a station pair or reaching the last page of readings.
+- Give station finder counts spoken labels and make scrollable data tables reachable by keyboard.
+- Add a five-minute usability walkthrough and a structured public feedback form.
+- Exercise the offline dashboard in Chromium, Firefox and WebKit. Run automated accessibility checks in Chromium.
+
 # River Atlas 0.5.1 · 19 December 2026
 
 - Apply the Water Blue palette to the dashboard, station finder and comparison views. Keep amber for the second series.

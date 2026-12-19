@@ -1,12 +1,18 @@
-# River Atlas · v0.5.1
+# River Atlas · v0.6.0
 
-[Public demo](https://river-atlas-thamaraiselvan.cifera-3832.chatgpt.site) · [Case study](CASE-STUDY.md) · [Download v0.5.1](https://github.com/ThamaraiselvanS2005/river-atlas/releases/tag/v0.5.1) · [Contribute](CONTRIBUTING.md)
+[Public demo](https://river-atlas-thamaraiselvan.cifera-3832.chatgpt.site) · [Case study](CASE-STUDY.md) · [Download v0.6.0](https://github.com/ThamaraiselvanS2005/river-atlas/releases/tag/v0.6.0) · [Contribute](CONTRIBUTING.md)
 
 **How much can sampling dates change the story a chart tells?**
 
 Explore 2,861 historical samples across 22 stations on Ukraine’s Southern Bug River. Compare two sites, restrict the comparison to months when both reported a reading, then inspect individual observations. Runs offline, with no account or server required.
 
 ![River Atlas showing annual dissolved oxygen readings at Vinnytsia](preview.png)
+
+## Try it by keyboard
+
+Use **Skip to dashboard** to bypass the station list. In a comparison, focus the monthly chart and press **←** or **→** to inspect adjacent shared months. **Home** and **End** jump to the first and last. The month selector and data tables provide the same values.
+
+[Try a five-minute usability test](USABILITY.md) or [share feedback](https://github.com/ThamaraiselvanS2005/river-atlas/issues/new?template=usability.yml). Use the built-in sample data. GitHub issues are public.
 
 ## Find a station with comparable records
 
@@ -145,6 +151,7 @@ For end-to-end checks, run the following commands.
 python -m pip install playwright
 python -m playwright install chromium
 python check_browser.py
+python check_access.py
 python check_calendar.py
 ```
 

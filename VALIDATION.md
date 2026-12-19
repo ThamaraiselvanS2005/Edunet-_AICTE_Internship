@@ -1,4 +1,4 @@
-# River Atlas 0.5.1 · Validation record
+# River Atlas 0.6.0 · Validation record
 
 ## What to reproduce
 
@@ -27,4 +27,10 @@ The Python comparison groups dated samples with pandas. The offline app uses Jav
 
 ## Review boundaries
 
-No measurements were deleted as outliers. No primary unit documentation, real-user testing or public adoption metrics were available. Performance timings are environment-specific. Browser checks were performed in Chromium, with other engines still unverified.
+No measurements were deleted as outliers. No primary unit documentation, real-user testing or public adoption metrics were available. Performance timings are environment-specific. The v0.6.0 browser and keyboard checks passed in Playwright Chromium, Firefox and WebKit on Linux. WebKit is useful for compatibility checks. A separate check on Safari hardware remains open.
+
+## Keyboard and accessibility evidence
+
+Run `python check_access.py` under each browser engine as described in [the contributor guide](CONTRIBUTING.md). The suite follows the skip link, opens and dismisses both dialogs, checks focus after starting a comparison, moves between shared months and checks the narrow layout. The station finder now derives the accessible name from its visible label and counts, with additional text identifying the units.
+
+Axe-core 4.14.1 reported no violations for the selected WCAG A and AA rules in seven Chromium states (stations, import, finder, comparison, model tests, methods and narrow comparison). Automated checks cover only part of accessibility. Screen reader usability, interpretation of the results and experience on physical devices still need human review. Use the [walkthrough](USABILITY.md) to record actual observations.
