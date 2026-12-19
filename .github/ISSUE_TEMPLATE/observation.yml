@@ -1,0 +1,20 @@
+name: Investigate a reading
+description: Trace an unusual value, gap or station label back to the reference study.
+body:
+  - type: input
+    id: observation
+    attributes:
+      label: Station ID, date and indicator
+      placeholder: "13, 2009-12-08, O2"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What needs checking?
+      description: Compare the displayed result with the source row or an authoritative public reference. Leave personal records out.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: An unusual result can be a valid source observation. Keep the reference CSV unchanged while investigating.

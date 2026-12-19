@@ -1,6 +1,6 @@
 # River Atlas · v0.4.0
 
-[Open the live dashboard](https://river-atlas-thamaraiselvan.cifera-3832.chatgpt.site) · [Case study](CASE-STUDY.md) · [Release notes](CHANGELOG.md)
+[Open the live dashboard](https://river-atlas-thamaraiselvan.cifera-3832.chatgpt.site) · [Case study](CASE-STUDY.md) · [Download v0.4.0](https://github.com/ThamaraiselvanS2005/river-atlas/releases/tag/v0.4.0) · [Contribute](CONTRIBUTING.md)
 
 **How much can sampling dates change the story a chart tells?**
 
@@ -118,7 +118,7 @@ python -m unittest -v
 python build.py
 ```
 
-Open the regenerated index.html locally. An optional Streamlit wrapper is available with `python -m streamlit run app.py`. For a static host, serve only index.html. It embeds the visible measurements and estimates. Keep the embedded dataset and its attribution intact.
+Open the regenerated index.html locally. An optional Streamlit wrapper is available with `python -m streamlit run app.py`. For a static host, publish index.html with the notices listed under [License and reuse](#license-and-reuse). It embeds the visible measurements and estimates. Keep the embedded dataset and its attribution intact.
 
 For end-to-end checks, run the following commands.
 
@@ -143,3 +143,18 @@ When reporting an issue, include the station, indicator, date range, expected re
 ## Typography
 
 Manrope variable (Latin, weights 200–800) from @fontsource-variable/manrope 5.3.2 is embedded locally. See [SIL Open Font License](fonts/OFL.txt). No font service is required.
+
+## Contribute
+
+Try the [three-row import exercise](CONTRIBUTING.md#try-a-three-row-import) or [report a problem](https://github.com/ThamaraiselvanS2005/river-atlas/issues/new/choose). A station ID, indicator and date range often tell us more than a screenshot. Use fictional data for custom imports. For sensitive issues, follow the [security policy](SECURITY.md).
+
+## License and reuse
+
+| Material | Terms |
+| --- | --- |
+| Original River Atlas software, tests and documentation | [MIT](LICENSE). Keep the copyright and permission notice with copies. |
+| Measurements and station metadata, including copies embedded in the dashboard | [CC BY-ND 4.0](DATA.md). Keep the original files intact and credit the source. |
+| Manrope, including the embedded font | [SIL Open Font License 1.1](fonts/OFL.txt) |
+| Historical internship notebooks and `Parameters_WQM_RMS.pdf` | Excluded from the MIT grant. Check the original rights before reuse. |
+
+For a code-only installation, build the Python wheel. If you redistribute the offline dashboard, include the [license](LICENSE), [data credits](DATA.md) and [font notice](fonts/OFL.txt) alongside it.

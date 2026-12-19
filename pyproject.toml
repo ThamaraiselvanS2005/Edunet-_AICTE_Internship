@@ -1,13 +1,20 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "river-atlas-quality"
 version = "0.4.0"
+license = "MIT"
+license-files = ["LICENSE"]
 description = "Station-level historical water monitoring and time-based model evaluation"
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.26,<3", "pandas>=2.2,<3", "scikit-learn>=1.5,<2"]
 
 [tool.setuptools]
 packages = ["river_atlas"]
+
+[project.urls]
+Homepage = "https://river-atlas-thamaraiselvan.cifera-3832.chatgpt.site"
+Repository = "https://github.com/ThamaraiselvanS2005/river-atlas"
+Issues = "https://github.com/ThamaraiselvanS2005/river-atlas/issues"

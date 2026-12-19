@@ -1,9 +1,51 @@
-# Contributing
+# Contributing to River Atlas
 
-Try a small example and describe the steps needed to reproduce the problem. Include your browser or Python version and what you expected. Never attach confidential monitoring records. Use fictional rows or a station ID from the reference study.
+## Try a three-row import
 
-For code changes, branch from the latest main, keep the change focused, and include a regression test. Edit dashboard.html and run python build.py to regenerate index.html. Do not edit the reference CSV. Follow the README to run the test suite.
+Open [the dashboard](https://river-atlas-thamaraiselvan.cifera-3832.chatgpt.site) or the local `index.html`. Save this fictional example as `sample.csv` and choose **Import CSV**.
 
-For model changes report errors by indicator and test year with sample counts. Keep the split chronological. Compare with both baselines, report regressions and avoid tuning on the final test period.
+```csv
+id,date,O2,NO3
+1,2020-01-05,8.0,1.1
+1,2020-01-19,10.0,
+1,2021-01-05,6.0,1.4
+```
 
-If you used this in a course or research workflow, tell us what you tried, how many people used it if known, and what failed. Say explicitly whether you permit public attribution.
+Choose station 1. The 2020 oxygen average should be 9.0. For nitrate, only one reading contributes in 2020. A blank must never become a zero. Restore the river data when finished.
+
+If anything differs, [open an issue](https://github.com/ThamaraiselvanS2005/river-atlas/issues/new/choose) with the steps, version and result. Use invented rows for custom imports. Keep real monitoring files, personal details and credentials out of public reports. [Report security concerns privately](SECURITY.md).
+
+## Make a change
+
+Fork the project, clone your fork and branch from current `main`. For a documentation correction, preview the changed Markdown and check its links. For code changes, use Python 3.12 from the repository root.
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt playwright
+python -m pip install -e . --no-deps
+python -m unittest -v
+```
+
+On Windows PowerShell, activate with `.\.venv\Scripts\Activate.ps1` instead of the source command.
+
+| Change | Where to work | Evidence to include |
+| --- | --- | --- |
+| Import or layout | `dashboard.html`, `check_browser.py` | A small example, keyboard steps and narrow-screen result |
+| Paired months | `river_atlas/pairs.py`, `test_model.py` | Station order, month counts and expected difference |
+| Predictions | `river_atlas/core.py`, `test_model.py` | Errors and sample counts by indicator and year against both baselines |
+| Local API | `api.py`, `test_api.py` | Expected response and an invalid-input case |
+
+For changes that affect the offline page, regenerate it and run the browser checks.
+
+```sh
+python build.py
+python -m playwright install chromium
+python check_browser.py
+```
+
+Commit the generated `index.html` with its source when it changes. Preserve both reference CSVs byte for byte. Report a questionable observation with its station ID, date and source column. Keep training dates earlier than each test year and leave the final test period out of tuning.
+
+## Submit for review
+
+Open a focused pull request against `main`. Explain what a user can now do, include a regression test for changed behavior, and list any checks you skipped. See [validation notes](VALIDATION.md). Submit only work you can share under the [project terms](README.md#license-and-reuse). Discuss the result and the evidence respectfully. Give contributors credit and keep personal information private.

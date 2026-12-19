@@ -1,0 +1,27 @@
+name: Report a bug
+description: Reproduce an unexpected result in the dashboard, CSV importer, Python package or API.
+body:
+  - type: markdown
+    attributes:
+      value: "This report is public. Use fictional inputs only. For vulnerabilities see the [security policy](https://github.com/ThamaraiselvanS2005/river-atlas/security/policy)."
+  - type: input
+    id: environment
+    attributes:
+      label: Version and environment
+      placeholder: "For example, v0.4.0 offline in Firefox on Windows"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the station IDs, indicator, date range and shared-month setting, or a minimal Python example.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed results
+      description: Include counts or error text if available. Remove private paths.
+    validations:
+      required: true

@@ -1,0 +1,6 @@
+# Keep the reference files byte-identical on every platform.
+PB_All_2000_2021.csv -text
+PB_stations.csv -text
+index.html text eol=lf linguist-generated=true
+dashboard.html text eol=lf
+*.woff2 binary

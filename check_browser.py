@@ -107,6 +107,18 @@ with sync_playwright() as pw:
     assert sha256(event.value.path().read_bytes()).hexdigest() == '55a9595fc0499692af38d0162187201fd236acb9731c98f415842b83639e4225'
     requests=[]
     page.on("request", lambda req: requests.append(req.url))
+    # Run the first contribution exercise straight from the guide.
+    guide = Path(__file__).with_name("CONTRIBUTING.md").read_text(encoding="utf-8")
+    sample = guide.split("```csv\n", 1)[1].split("```", 1)[0]
+    page.click("#openImport")
+    upload(sample)
+    page.wait_for_selector('#restore')
+    for metric, mean, count in [('0', 9.0, '2'), ('1', 1.1, '1')]:
+        page.select_option('#metric', metric)
+        row = page.locator('#annual tbody tr').filter(has_text='2020')
+        cells = row.locator('td').all_text_contents()
+        assert float(cells[-2]) == mean and cells[-1] == count, cells
+    page.click('#restore')
     page.click('#openImport')
     upload('id,date,CL\n1,2023-01-01,4\n1,2023-01-01,5')
     page.wait_for_selector('#message:text("Duplicate")')
