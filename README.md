@@ -1,6 +1,6 @@
-# River Atlas · v0.5.0
+# River Atlas · v0.5.1
 
-[Public demo](https://river-atlas-thamaraiselvan.cifera-3832.chatgpt.site) · [Case study](CASE-STUDY.md) · [Download v0.5.0](https://github.com/ThamaraiselvanS2005/river-atlas/releases/tag/v0.5.0) · [Contribute](CONTRIBUTING.md)
+[Public demo](https://river-atlas-thamaraiselvan.cifera-3832.chatgpt.site) · [Case study](CASE-STUDY.md) · [Download v0.5.1](https://github.com/ThamaraiselvanS2005/river-atlas/releases/tag/v0.5.1) · [Contribute](CONTRIBUTING.md)
 
 **How much can sampling dates change the story a chart tells?**
 

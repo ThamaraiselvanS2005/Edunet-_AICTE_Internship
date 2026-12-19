@@ -7,19 +7,19 @@
       name="description"
       content="Follow 22 stations on Ukraine’s Southern Bug River, compare annual readings and examine prediction errors from 2016–2021."
     />
-    <meta name="theme-color" content="#0b2e52" />
+    <meta name="theme-color" content="#00618a" />
     <title>River Atlas · Water quality explorer</title>
     <style>
       /*FONT*/
       :root {
-        --ink: #102b46;
-        --muted: #49627a;
-        --deep: #0b3966;
-        --line: #d4e2ef;
-        --accent: #075fa8;
+        --ink: #05364c;
+        --muted: #3b6070;
+        --deep: #00688e;
+        --line: #c5e4ed;
+        --accent: #006d92;
         --warm: #ae4b19;
-        --paper: #f4f8fc;
-        --sky: #a9e2ff;
+        --paper: #ecfaff;
+        --sky: #91f1ff;
         color: var(--ink);
         background: var(--paper);
         font:
@@ -59,7 +59,7 @@
       button,
       select {
         background: white;
-        border: 1px solid #bbcfe1;
+        border: 1px solid #a1cfdc;
         border-radius: 8px;
         font-size: 14px;
         font-weight: 650;
@@ -68,7 +68,7 @@
       button:hover,
       select:hover {
         border-color: #257aba;
-        background: #e8f5ff;
+        background: #dff7ff;
       }
       button:disabled {
         opacity: 0.5;
@@ -86,7 +86,7 @@
         display: block;
       }
       aside {
-        background: #0b2e52;
+        background: linear-gradient(175deg, #006f9a, #005a82 48%, #004261);
         color: white;
         position: fixed;
         inset: 0 auto 0 0;
@@ -124,7 +124,7 @@
       }
       #stamp p,
       .railLabel {
-        color: #b7d8f5;
+        color: #d4f6ff;
         font-size: 13px;
       }
       .railLabel {
@@ -144,7 +144,7 @@
         align-items: center;
         width: 100%;
         text-align: left;
-        color: #cce5fa;
+        color: #e0f7ff;
         background: none;
         border: 0;
         padding: 0 11px 0 0;
@@ -153,11 +153,11 @@
         font-size: 13px;
       }
       #rail button:hover {
-        background: #154870;
+        background: #004363;
       }
       #rail button[aria-pressed="true"] {
         background: var(--sky);
-        color: #092e51;
+        color: #00354a;
         font-weight: 800;
       }
       #rail button:focus-visible {
@@ -171,7 +171,7 @@
         flex: none;
       }
       #rail button[aria-pressed="true"] svg {
-        color: #0c528f;
+        color: #005772;
       }
       #rail .node {
         display: grid;
@@ -181,7 +181,7 @@
       .asidefoot {
         padding: 14px 22px;
         font-size: 12px;
-        color: #b3cde6;
+        color: #9acae0;
         border-top: 1px solid #ffffff26;
       }
       main {
@@ -210,7 +210,7 @@
       }
       #openImport {
         margin-left: auto;
-        border: 1px solid #b9cfe3;
+        border: 1px solid #a3cfde;
         border-radius: 8px;
         padding: 8px 13px;
         color: var(--deep);
@@ -340,7 +340,7 @@
         align-items: center;
         font-size: 14px;
         min-height: 46px;
-        background: #eaf5ff;
+        background: #dff7ff;
         padding: 10px 14px;
         border-radius: 8px;
       }
@@ -403,7 +403,7 @@
       .best {
         font-weight: 800;
         color: #0b4274;
-        background: #dcf0ff;
+        background: #d1f7ff;
       }
       .best:before {
         content: "✓ ";
@@ -429,15 +429,15 @@
         color: #486078;
       }
       #calendar .m1 {
-        background: #cde9fc;
+        background: #bbeafa;
         color: #114a7c;
       }
       #calendar .m2 {
-        background: #7acafa;
+        background: #69e4fc;
         color: #0a345c;
       }
       #calendar .m3 {
-        background: #0464ac;
+        background: #00799e;
         color: white;
       }
       .action {
@@ -446,7 +446,7 @@
         border-color: var(--deep);
       }
       .action:hover {
-        background: #104f8c;
+        background: #005e82;
       }
       #message {
         color: #963c17;
@@ -463,7 +463,7 @@
         background: #071c39ad;
       }
       #finding {
-        background: #e2f2ff;
+        background: #d4f4ff;
         color: #08497e;
         padding: 16px;
         border-radius: 9px;
@@ -741,15 +741,15 @@
         }
       }
       #study {
-        border-color: #86c3ef;
-        background: #e3f3ff;
-        color: #0a4a87;
+        border-color: #91e8f8;
+        background: #d8f7ff;
+        color: #005773;
       }
       #study:hover {
-        background: #d2eaff;
+        background: #bcefff;
       }
       #paired {
-        border-top: 3px solid #0073bf;
+        border-top: 3px solid #008eba;
         scroll-margin-top: 12px;
       }
       #paired h2 {
@@ -778,7 +778,7 @@
       }
       #gapDetail {
         padding: 16px;
-        background: #eaf5ff;
+        background: #dff7ff;
         border-radius: 8px;
         margin: 16px 0;
         overflow-wrap: anywhere;
@@ -896,7 +896,7 @@
         color: var(--muted);
       }
       #alignment {
-        background: #e1f1ff;
+        background: #d5f7ff;
         padding: 14px 18px;
         margin-bottom: 16px;
         border-radius: 12px;
@@ -967,11 +967,11 @@
       .finderKey i {
         width: 11px;
         height: 11px;
-        background: #63b8f2;
+        background: #51d3ee;
         border-radius: 2px;
       }
       .finderKey i:nth-child(2) {
-        background: #0c4b8c;
+        background: #00628e;
         margin-left: 10px;
       }
       .finderKey span {
@@ -1019,7 +1019,7 @@
       }
       #matches button:hover,
       #matches button:focus-visible {
-        background: #d9efff;
+        background: #c2f4ff;
         outline-offset: -3px;
       }
       #matches button:disabled {
@@ -1055,7 +1055,7 @@
         color: var(--muted);
       }
       #toggleDate {
-        background: #e1f2ff;
+        background: #d6f6ff;
         color: var(--deep);
       }
       #paired {
@@ -1148,7 +1148,7 @@
         <svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true">
           <path
             d="M1 28C2 10 34 23 34 3M1 20C5 7 23 17 24 2M10 30C16 17 31 29 35 15"
-            stroke="#a7e3ff"
+            stroke="#a6f6ff"
             fill="none"
             stroke-width="3.3"
           /></svg
@@ -1429,7 +1429,7 @@
           </section>
         </section>
         <footer>
-          River Atlas v0.5.0 · Thamaraiselvan &nbsp; / &nbsp; Reference data by Vitalii Mokin ·
+          River Atlas v0.5.1 · Thamaraiselvan &nbsp; / &nbsp; Reference data by Vitalii Mokin ·
           <a href="https://creativecommons.org/licenses/by-nd/4.0/">CC BY-ND 4.0</a>
           <p>Educational analysis only. These readings cannot establish drinking-water safety.</p>
         </footer>
@@ -1602,7 +1602,7 @@
         for (let j = 0; j <= 4; j++) {
           const v = (peak * j) / 4;
           html +=
-            '<path stroke="#dce9f4" d="M' +
+            '<path stroke="#d2eaf2" d="M' +
             left +
             " " +
             y(v) +
@@ -1622,7 +1622,7 @@
             html += '<text x="' + x(i) + '" y="245" text-anchor="middle">' + yr + "</text>";
         });
         for (const k of [1, 2]) {
-          const color = k === 1 ? "#006bbc" : "#b25318";
+          const color = k === 1 ? "#008bb9" : "#b25318";
           let path = "",
             dots = "",
             move = true;
@@ -1677,7 +1677,7 @@
                 '" cy="' +
                 y(r[k]) +
                 '" r="6" stroke="white" stroke-width="2" fill="' +
-                (k === 1 ? "#075fa8" : "#ae4b19") +
+                (k === 1 ? "#006d92" : "#ae4b19") +
                 '"/>',
             )
             .join("");
@@ -1941,7 +1941,7 @@
           }
           const name = label(r.id);
           button.innerHTML = "<span>"+name+(custom ? "" : "<small>Station "+r.id+"</small>")+"</span>" +
-            '<svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 '+span+' 1"><path fill="#63b8f2" d="'+paths[1]+'"/><path fill="#0c4b8c" d="'+paths[2]+'"/></svg>' +
+            '<svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 '+span+' 1"><path fill="#51d3ee" d="'+paths[1]+'"/><path fill="#00628e" d="'+paths[2]+'"/></svg>' +
             "<span>"+r.months+"</span><span>"+r.dates+"</span><span>"+(button.disabled ? "–" : "→")+"</span>";
           button.setAttribute("aria-label", name + (custom ? "" : ", station " + r.id) + ", " +
             r.months + " shared months, " + r.dates + " shared dates");
@@ -1985,7 +1985,7 @@
         const counts = ["a","b"].map(key => pairs.reduce((n,p) => n+p[key].length,0));
         const means = ["x","y"].map(key => fmt(avg(pairs.map(p => p[key]))));
         $("printPair").onclick = () => {
-          $("printSheet").innerHTML = '<b>RIVER ATLAS &nbsp; / &nbsp; COMPARISON &nbsp; · &nbsp; v0.5.0</b>' +
+          $("printSheet").innerHTML = '<b>RIVER ATLAS &nbsp; / &nbsp; COMPARISON &nbsp; · &nbsp; v0.5.1</b>' +
             "<h1>" + names[k] + " · " + period + "</h1><p>" + leftName + " minus " + rightName + "</p>" +
             "<p>" + method + " · " + pairs.length + " shared months. Each station contributes one average per month. Every paired month has equal weight.</p>" +
             columns(["Station","Readings","Mean of monthly means"],[[leftName,counts[0],means[0]],[rightName,counts[1],means[1]]]) +
@@ -2109,7 +2109,7 @@
           span = index(pairs.at(-1).m) - first;
         const x = (m) => (span ? 36 + (828 * (index(m) - first)) / span : 450);
         let svg =
-          '<svg viewBox="0 0 900 197" role="img" aria-label="Monthly differences by date, available in the table below"><path stroke="#9cb8d3" d="M28 82H872"/><text x="5" y="87" fill="#435e77" font-size="16">0</text>';
+          '<svg viewBox="0 0 900 197" role="img" aria-label="Monthly differences by date, available in the table below"><path stroke="#9cb8d3" d="M28 82H872"/><text x="5" y="87" fill="#345d70" font-size="16">0</text>';
         const bar = Math.max(0.45, Math.min(12, 620 / (span + 1)));
         for (const p of pairs) {
           const y = 82 - 72 * (p.gap / scale);
@@ -2119,7 +2119,7 @@
             " 82V" +
             y +
             '" stroke="' +
-            (p.gap > 0 ? "#0767ae" : "#b34917") +
+            (p.gap > 0 ? "#0081ac" : "#b34917") +
             '" stroke-width="' +
             bar +
             '"><title>' +
@@ -2134,7 +2134,7 @@
           const idx = first + Math.round((span * i) / tickCount),
             tickX = span ? 36 + (828 * (idx - first)) / span : 450;
           svg +=
-            '<text text-anchor="middle" fill="#435e77" x="' +
+            '<text text-anchor="middle" fill="#345d70" x="' +
             tickX +
             '" y="189" font-size="16">' +
             (span < 12 ? String(idx - 1 - Math.floor((idx - 1) / 12) * 12 + 1).padStart(2, "0") + "/" : "") +

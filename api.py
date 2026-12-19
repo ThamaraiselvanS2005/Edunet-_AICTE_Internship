@@ -4,7 +4,7 @@ from typing import Literal
 from fastapi import FastAPI, HTTPException, Query
 from river_atlas import read_data
 
-app = FastAPI(title='River Atlas', version='0.5.0',
+app = FastAPI(title='River Atlas', version='0.5.1',
               description='Historical observations only. Units unconfirmed. No water safety classification.')
 
 

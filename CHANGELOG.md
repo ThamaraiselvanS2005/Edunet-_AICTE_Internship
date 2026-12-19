@@ -1,4 +1,10 @@
-# River Atlas 0.5.0 · 19 December 2026
+# River Atlas 0.5.1 · 19 December 2026
+
+- Apply the Water Blue palette to the dashboard, station finder and comparison views. Keep amber for the second series.
+- Improve station label contrast on hover and refresh the screenshots.
+- Preserve the reference records, model predictions and matching rules.
+
+## River Atlas 0.5.0 · 19 December 2026
 
 - Use a blue palette with contrasting amber for secondary readings and estimates.
 - Find stations with overlapping samples by indicator and date range. Search by ID or name.
